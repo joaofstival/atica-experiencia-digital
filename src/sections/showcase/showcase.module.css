@@ -1,0 +1,1281 @@
+/*
+ * Base = composição empilhada (mobile e movimento reduzido), já no estado final.
+ * ≥1024px = cada cena vira uma tela composta. [data-mode="film"] (posto pela animação)
+ * empilha as cenas no mesmo palco fixo.
+ */
+.root {
+  position: relative;
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-2xs);
+  padding: var(--space-xl) var(--gutter) var(--space-s);
+}
+
+.heading {
+  --wdth: 120;
+  font-size: var(--step-5);
+}
+
+.demo {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stage {
+  position: relative;
+}
+
+.hud {
+  display: none;
+}
+
+.scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  min-width: 0;
+  overflow: hidden;
+  padding: var(--space-xl) var(--gutter) var(--space-2xl);
+  background: var(--bg);
+}
+
+.number {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+}
+
+.title {
+  --wdth: 100;
+  position: relative;
+  z-index: 4;
+  font-size: clamp(3.2rem, 17vw, 6.5rem);
+}
+
+.art {
+  position: relative;
+  height: min(108vw, 62svh);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------------------------------------------------------------- pedido */
+
+.order {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.tagline {
+  font-size: var(--step-2);
+  line-height: 1.1;
+}
+
+.ingredients {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  padding: 0;
+  font-style: italic;
+  font-size: var(--step--1);
+}
+
+.highlights li::before {
+  content: "✶ ";
+  font-style: normal;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: var(--space-2xs);
+}
+
+.price {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step-2);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* contraste máximo em qualquer tema */
+.actions .cta {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+
+.details {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------- 01 · smash */
+
+.giant {
+  --wdth: 150;
+  font-size: 11.6vw;
+  font-weight: 900;
+  text-align: center;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.smash .art {
+  height: 92vw;
+  max-height: 60svh;
+}
+
+.smashHero {
+  position: absolute;
+  top: 0;
+  left: calc(50% - min(46vw, 30svh));
+  width: min(92vw, 60svh);
+  aspect-ratio: 1;
+}
+
+.discReveal,
+.disc {
+  position: absolute;
+  inset: 0;
+}
+
+.disc {
+  background: var(--c-carvao);
+}
+
+.disc img {
+  transform: scale(1.12);
+}
+
+.column {
+  display: grid;
+  align-content: start;
+  gap: var(--space-l);
+}
+
+.feature h4 {
+  margin-bottom: var(--space-2xs);
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid currentColor;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lines {
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+  text-transform: uppercase;
+}
+
+.lines li {
+  padding-block: 0.2rem;
+  border-bottom: 1px dashed var(--line);
+}
+
+.steps {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+  line-height: 1.3;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  align-items: baseline;
+}
+
+.steps li > span {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: var(--step-1);
+}
+
+.stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.stamps li {
+  padding: 0.45rem 0.8rem;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: var(--step-0);
+  text-transform: uppercase;
+}
+
+.stamps li:nth-child(2) {
+  rotate: -2deg;
+}
+
+.stamps li:nth-child(3) {
+  rotate: 1.5deg;
+}
+
+.textures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.textures li {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.texture {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+}
+
+.texture img {
+  object-fit: cover;
+}
+
+.ticket {
+  padding: var(--space-xs) var(--space-s) var(--space-s);
+  background: var(--c-papel);
+  color: var(--c-carvao);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  text-transform: uppercase;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+}
+
+.ticket dl {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+}
+
+.ticket dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ticket dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.features {
+  display: contents;
+}
+
+/* ---------------------------------------------------------------- 02 · fumaça */
+
+.smoke {
+  --lx: 62%;
+  --ly: 50%;
+  --lr: 70vw;
+}
+
+.smokeHero {
+  position: absolute;
+  inset: 0;
+}
+
+.ghost {
+  --wdth: 60;
+  position: absolute;
+  inset: 8% 0 auto;
+  font-size: 22vw;
+  font-weight: 900;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--accent2);
+}
+
+.darkness {
+  position: absolute;
+  inset: -2px calc(-1 * var(--gutter));
+  background: radial-gradient(
+    circle var(--lr) at var(--lx) var(--ly),
+    transparent 0%,
+    rgba(20, 16, 13, 0.12) 45%,
+    rgba(20, 16, 13, 0.97) 100%
+  );
+  pointer-events: none;
+}
+
+.smokeLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.smokeLayer i {
+  position: absolute;
+  bottom: -30%;
+  width: 46%;
+  aspect-ratio: 1 / 1.4;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(214, 200, 184, 0.2), transparent);
+  filter: blur(14px);
+  animation: smoke 11s linear infinite;
+}
+
+.smokeLayer i:nth-child(1) {
+  left: 4%;
+}
+
+.smokeLayer i:nth-child(2) {
+  left: 32%;
+  animation-delay: -3s;
+  animation-duration: 14s;
+}
+
+.smokeLayer i:nth-child(3) {
+  left: 56%;
+  animation-delay: -7s;
+}
+
+.smokeLayer i:nth-child(4) {
+  left: 74%;
+  animation-delay: -5s;
+  animation-duration: 9s;
+}
+
+.embers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.embers i {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  background: var(--c-brasa);
+  box-shadow: 0 0 10px 2px rgba(255, 79, 26, 0.7);
+  animation: ember 6s ease-in infinite;
+}
+
+@keyframes smoke {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(8%, -110%, 0) scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes ember {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift), -55svh, 0) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.hint {
+  position: relative;
+  z-index: 4;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hint [data-hint-pointer] {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hint [data-hint-pointer] {
+    display: inline;
+  }
+  .hint [data-hint-scroll] {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- 03 · gota */
+
+.drip {
+  --cheese: var(--c-cheddar);
+  background: var(--c-papel);
+  color: var(--c-carvao);
+  --bg: var(--c-papel);
+  --fg: var(--c-carvao);
+  --muted: #4f3700;
+}
+
+.melt {
+  --wdth: 90;
+  position: relative;
+  z-index: 4;
+  font-size: 19vw;
+  font-weight: 900;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.letter {
+  position: relative;
+  display: inline-block;
+  line-height: 0.76;
+}
+
+.letterDrip {
+  position: absolute;
+  top: calc(100% - 0.11em);
+  left: 14%;
+  width: 0.11em;
+  height: 0.34em;
+  border-radius: 0 0 1em 1em;
+  background: currentColor;
+  transform-origin: top;
+}
+
+.letter:nth-child(2n) .letterDrip {
+  left: 58%;
+  height: 0.18em;
+  width: 0.08em;
+}
+
+.letter:nth-child(3n) .letterDrip {
+  height: 0.5em;
+  width: 0.07em;
+}
+
+/* no T, o pingo sai da haste */
+.letter:nth-child(6) .letterDrip {
+  left: 45%;
+}
+
+.letter:nth-child(4) .letterDrip,
+.letter:nth-child(7) .letterDrip {
+  display: none;
+}
+
+.wave {
+  position: absolute;
+  inset: 34% calc(-1 * var(--gutter)) -40rem;
+  z-index: 2;
+  color: var(--cheese);
+  pointer-events: none;
+}
+
+.wave svg {
+  width: 100%;
+  max-width: none;
+  height: 9vw;
+  min-height: 44px;
+  fill: currentColor;
+}
+
+.wave > span {
+  position: absolute;
+  inset: calc(max(9vw, 44px) - 1px) 0 0;
+  background: currentColor;
+}
+
+/* a onda cobre a cena inteira atrás de textos e botões */
+.drip .wave {
+  inset-block-start: -75vh;
+}
+
+.drip .art {
+  z-index: 0;
+}
+
+.drip .order,
+.drip .aside,
+.drip .number {
+  position: relative;
+  z-index: 4;
+}
+
+.dripHero {
+  position: absolute;
+  inset: 8% 0 12%;
+  z-index: 3;
+}
+
+.dripBody {
+  position: absolute;
+  inset: 0;
+}
+
+.drips {
+  position: absolute;
+  top: 74%;
+  bottom: -18%;
+  left: 14%;
+  right: 14%;
+  pointer-events: none;
+}
+
+.drips span {
+  position: absolute;
+  top: 0;
+  border-radius: 0 0 100vw 100vw;
+  /* some no topo para nascer de dentro do queijo da foto */
+  background: linear-gradient(rgb(255 177 0 / 0%), #ffb100 45%, #ee9500 82%, #ffc53d);
+  box-shadow: inset -2px -5px 7px rgb(140 70 0 / 30%), inset 3px 0 4px rgb(255 225 150 / 45%);
+  transform-origin: top;
+}
+
+.aside {
+  font-size: var(--step-1);
+}
+
+/* os textos da gota ficam sempre em carvão, sobre papel ou cheddar */
+.drip .actions .cta {
+  background: var(--c-carvao);
+  border-color: var(--c-carvao);
+  color: var(--c-cheddar);
+}
+
+/* ---------------------------------------------------------------- 04 · explosão */
+
+.garden .art {
+  height: 150vw;
+  max-height: 84svh;
+}
+
+.arch {
+  position: absolute;
+  top: 25%;
+  bottom: 27%;
+  left: 24%;
+  right: 24%;
+  z-index: 2;
+}
+
+.archPhoto {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 999px 999px 1rem 1rem;
+  outline: 1.5px solid var(--fg);
+  outline-offset: 8px;
+}
+
+.specimen {
+  position: absolute;
+  top: calc(var(--my) * 1%);
+  left: calc(var(--mx) * 1%);
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  width: calc(var(--mw) * 1%);
+  margin: calc(var(--mw) * -0.5%) 0 0 calc(var(--mw) * -0.5%);
+}
+
+.specimenImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  rotate: var(--r);
+  filter: drop-shadow(0 14px 12px rgba(20, 16, 13, 0.25));
+}
+
+.specimen figcaption {
+  display: grid;
+  text-align: center;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.specimen strong {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  text-transform: uppercase;
+}
+
+.specimen em {
+  font-size: var(--step--2);
+}
+
+.plate {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: var(--step--1);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- 05 · calor */
+
+.filterDef {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.heat .art {
+  height: auto;
+}
+
+.panel {
+  position: relative;
+}
+
+.shout {
+  --wdth: 55;
+  position: absolute;
+  inset: 4% 0 auto;
+  font-size: 30vw;
+  font-weight: 900;
+  line-height: 0.8;
+  text-align: center;
+  color: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.heatHero {
+  position: relative;
+  height: min(96vw, 56svh);
+}
+
+.heatHero[data-hot] .shimmer > img {
+  filter: url("#atica-calor");
+}
+
+.gauge {
+  display: grid;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+}
+
+.heatMacro {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 50% 50% 1rem 1rem / 34% 34% 1rem 1rem;
+}
+
+.heatMacro img {
+  object-fit: cover;
+}
+
+.meterTitle {
+  margin-bottom: var(--space-2xs);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: var(--step-3);
+  text-transform: uppercase;
+}
+
+.meter ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+}
+
+.bar {
+  display: block;
+  height: 44px;
+  margin-bottom: 0.35rem;
+  border: 2px solid currentColor;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: transparent;
+  transform-origin: left;
+}
+
+.bar i[data-fill] {
+  background: var(--fg);
+}
+
+.caption {
+  margin-top: var(--space-2xs);
+  font-size: var(--step--1);
+  font-style: italic;
+}
+
+.flights {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flights span {
+  position: absolute;
+  left: 0;
+  /* posição de repouso (movimento reduzido): fora do caminho do lanche */
+  translate: 0 0;
+}
+
+.flights span:nth-child(odd) {
+  left: auto;
+  right: 2%;
+}
+
+.flights span:nth-child(3n) {
+  display: none;
+}
+
+.flights img {
+  width: 100%;
+  height: auto;
+}
+
+/* abaixo de 1024px: cenas mais curtas; a ficha do Atiça vira uma faixa que rola para o lado */
+@media (max-width: 1023.98px) {
+  .scene {
+    gap: var(--space-xs);
+    padding-block: var(--space-l);
+  }
+
+  .art {
+    height: min(80vw, 36svh);
+  }
+
+  .smash .art {
+    height: min(86vw, 40svh);
+  }
+
+  .smashHero {
+    left: calc(50% - min(43vw, 20svh));
+    width: min(86vw, 40svh);
+  }
+
+  .order .ingredients,
+  .order .highlights {
+    display: none;
+  }
+
+  .tagline {
+    font-size: var(--step-1);
+  }
+
+  .features {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-m);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: var(--space-2xs) var(--gutter);
+    overflow-x: auto;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .features .column {
+    display: contents;
+  }
+
+  .features .feature {
+    flex: 0 0 min(76%, 340px);
+    scroll-snap-align: start;
+  }
+
+  .garden .art {
+    height: 100vw;
+    max-height: 50svh;
+  }
+
+  .heatHero {
+    height: min(74vw, 32svh);
+  }
+
+  .gauge .heatMacro {
+    display: none;
+  }
+}
+
+/* ================================================================ ≥ 1024px */
+
+@media (min-width: 1024px) {
+  .scene {
+    display: block;
+    height: 100svh;
+    min-height: 640px;
+    padding: 0;
+  }
+
+  .number {
+    position: absolute;
+    top: calc(var(--header-h) + 1rem);
+    left: var(--gutter);
+    z-index: 5;
+  }
+
+  .title {
+    position: absolute;
+    top: calc(var(--header-h) + 3.25rem);
+    left: var(--gutter);
+    max-width: 44vw;
+    font-size: min(8.2vw, 15vh);
+  }
+
+  .art,
+  .smash .art,
+  .garden .art,
+  .heat .art {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    max-height: none;
+  }
+
+  .order {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 4rem;
+    width: min(30vw, 440px);
+  }
+
+  /* smash */
+  .giant {
+    position: absolute;
+    top: calc(var(--header-h) + 2.5rem);
+    left: 0;
+    right: 0;
+    z-index: 1;
+    font-size: min(12vw, 20vh);
+  }
+
+  .smashHero {
+    --size: min(52vh, 36vw);
+    top: 31vh;
+    left: calc(50% - var(--size) / 2);
+    z-index: 2;
+    width: var(--size);
+  }
+
+  .smash .order {
+    left: calc(50% - 240px);
+    bottom: 1.5rem;
+    justify-items: center;
+    width: 480px;
+    text-align: center;
+  }
+
+  .smash .tagline {
+    font-size: var(--step-1);
+  }
+
+  .smash .actions {
+    justify-content: center;
+    flex-wrap: nowrap;
+  }
+
+  .column {
+    position: absolute;
+    top: calc(var(--header-h) + 2.5rem + min(12vw, 20vh));
+    width: min(21vw, 330px);
+    gap: var(--space-s);
+  }
+
+  .left {
+    left: var(--gutter);
+  }
+
+  .right {
+    right: var(--gutter);
+  }
+
+  .textures {
+    gap: 0.5rem;
+  }
+
+  /* fumaça */
+  .smokeHero {
+    inset: 16% 3% 8% 34%;
+  }
+
+  .ghost {
+    inset: auto 0 6% 26%;
+    font-size: 19vw;
+  }
+
+  .darkness {
+    inset: 0;
+  }
+
+  .hint {
+    position: absolute;
+    right: 50%;
+    bottom: 1.5rem;
+    translate: 50% 0;
+  }
+
+  /* gota */
+  .melt {
+    position: absolute;
+    top: calc(var(--header-h) + 2.5rem);
+    left: 0;
+    right: 0;
+    font-size: min(16vw, 28vh);
+  }
+
+  .wave,
+  .drip .wave {
+    inset: -10vw 0 0;
+  }
+
+  .dripHero {
+    inset: 34% 20% 12% 32%;
+  }
+
+  .aside {
+    position: absolute;
+    right: var(--gutter);
+    top: 52%;
+    width: 17vw;
+  }
+
+  .drip .number,
+  .drip .order,
+  .drip .aside {
+    position: absolute;
+  }
+
+  /* explosão */
+  .garden .title {
+    left: 0;
+    right: 0;
+    max-width: none;
+    text-align: center;
+  }
+
+  .arch {
+    top: calc(var(--header-h) + 3.5rem + min(8.2vw, 15vh));
+    bottom: 8%;
+    left: 37%;
+    right: 37%;
+  }
+
+  .specimen {
+    top: calc(var(--y) * 1%);
+    left: calc(var(--x) * 1%);
+    width: calc(var(--w) * 1%);
+    margin: calc(var(--w) * -0.6%) 0 0 calc(var(--w) * -0.5%);
+  }
+
+  /* o desenho fica no quarto superior/inferior; o texto ao lado */
+  .specimen[data-side="right"] {
+    margin-top: calc(var(--w) * -0.5%);
+  }
+
+  .specimen strong {
+    font-size: var(--step--1);
+  }
+
+  .specimen em {
+    font-size: var(--step-0);
+  }
+
+  .garden .order {
+    bottom: 3.5rem;
+    width: min(26vw, 380px);
+  }
+
+  .garden .order .ingredients,
+  .garden .order .highlights {
+    display: none;
+  }
+
+  .plate {
+    position: absolute;
+    left: 37%;
+    right: 37%;
+    bottom: 1.5rem;
+  }
+
+  /* calor */
+  .track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    margin: 0;
+  }
+
+  .panel {
+    flex: none;
+    width: 100vw;
+    height: 100%;
+  }
+
+  .gauge {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-content: center;
+    align-items: center;
+    gap: var(--space-xl);
+    width: 62vw;
+    margin: 0;
+    padding: var(--header-h) var(--space-2xl) 0 0;
+  }
+
+  .heatMacro {
+    aspect-ratio: 3 / 4;
+  }
+
+  .bar {
+    height: 96px;
+  }
+
+  .meter ol {
+    font-size: var(--step--2);
+  }
+
+  .shout {
+    inset: auto 0 2% 30%;
+    font-size: 17vw;
+  }
+
+  .heatHero {
+    position: absolute;
+    inset: 17% 6% 6% 36%;
+    height: auto;
+  }
+
+  .flights span:nth-child(3n) {
+    display: block;
+  }
+}
+
+/* sem movimento, o trilho do calor vira uma composição única */
+@media (min-width: 1024px) {
+  .root:not([data-mode="film"]) .track {
+    width: 100%;
+  }
+
+  .root:not([data-mode="film"]) .panel:first-child {
+    width: 66%;
+  }
+
+  .root:not([data-mode="film"]) .gauge {
+    width: 34%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-s);
+    padding-right: var(--gutter);
+  }
+
+  .root:not([data-mode="film"]) .gauge .heatMacro {
+    aspect-ratio: 4 / 3;
+  }
+
+  .root:not([data-mode="film"]) .heatHero {
+    inset: 17% 0 6% 48%;
+  }
+
+  .root:not([data-mode="film"]) .shout {
+    inset: auto 0 2% 48%;
+    font-size: 11vw;
+  }
+
+  .root:not([data-mode="film"]) .flights {
+    display: none;
+  }
+}
+
+/* ================================================================ modo filme */
+
+.root[data-mode="film"] .stage {
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+}
+
+.root[data-mode="film"] .scene {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  will-change: clip-path;
+}
+
+@media (min-width: 1024px) {
+  /* o trilho corre numa janela à direita: nada passa por baixo do nome e do pedido */
+  .root[data-mode="film"] .heat .art {
+    left: 34vw;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 7vw);
+  }
+
+  .root[data-mode="film"] .heat .panel {
+    width: 66vw;
+  }
+
+  .root[data-mode="film"] .heat .gauge {
+    width: 60vw;
+    padding-left: 5vw;
+  }
+
+  .root[data-mode="film"] .heatHero {
+    inset: 17% 4% 6% 6%;
+  }
+
+  .root[data-mode="film"] .shout {
+    inset: auto 0 2%;
+  }
+}
+
+.root[data-mode="film"] .scene > .number {
+  display: none;
+}
+
+.root[data-mode="film"] .hud {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: block;
+  pointer-events: none;
+}
+
+.probe {
+  position: absolute;
+  inset: 0;
+}
+
+.index {
+  position: absolute;
+  top: calc(var(--header-h) + 0.25rem);
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  pointer-events: auto;
+}
+
+.index ol {
+  display: flex;
+  padding: 0;
+  list-style: none;
+}
+
+.index button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.index button::before {
+  content: "";
+  width: 26px;
+  height: 4px;
+  background: currentColor;
+  opacity: 0.3;
+}
+
+.index button[aria-current]::before {
+  height: 8px;
+  opacity: 1;
+}
+
+.next {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1.5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 230px;
+  height: 156px;
+  padding: 0 0 0.5rem;
+  border: 1.5px solid currentColor;
+  border-radius: 18px;
+  background: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* a miniatura do próximo tem o próprio tema: o rótulo fica numa etiqueta legível sobre qualquer um */
+.next span {
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: var(--c-papel);
+  color: var(--c-carvao);
+  white-space: nowrap;
+}
+
+.next[data-off] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smokeLayer i,
+  .embers i {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+:global(html[data-motion="reduce"]) .smokeLayer i,
+:global(html[data-motion="reduce"]) .embers i {
+  animation: none;
+  opacity: 0;
+}

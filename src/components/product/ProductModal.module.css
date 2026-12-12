@@ -1,0 +1,65 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 8, 6, 0.72);
+  backdrop-filter: blur(6px);
+  animation: fade 0.35s ease-out both;
+}
+
+.panel {
+  position: relative;
+  width: min(1180px, calc(100vw - 2 * var(--gutter)));
+  height: min(820px, calc(100svh - 2 * var(--gutter)));
+}
+
+.close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 3;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1.5px solid var(--c-carvao);
+  border-radius: 999px;
+  background: var(--c-papel);
+  color: var(--c-carvao);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (max-width: 767.98px) {
+  .root {
+    place-items: end stretch;
+  }
+
+  .panel {
+    width: 100vw;
+    height: calc(100svh - 0.75rem);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop {
+    animation: none;
+  }
+}
+
+:global(html[data-motion="reduce"]) .backdrop {
+  animation: none;
+}
