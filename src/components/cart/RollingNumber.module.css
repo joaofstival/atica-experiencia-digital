@@ -1,0 +1,35 @@
+.roll {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2em;
+  white-space: pre;
+}
+
+.column {
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+}
+
+.strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--digit) * -1.2em));
+  transition: transform 0.6s var(--ease-smash);
+}
+
+.strip > span,
+.fixed {
+  height: 1.2em;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip {
+    transition: none;
+  }
+}
+
+:global(html[data-motion="reduce"]) .strip {
+  transition: none;
+}

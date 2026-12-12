@@ -1,6 +1,6 @@
 "use client";
 /**
- * Adicionar à comanda a partir de qualquer seção. API final da Fase 0; dono: S4.
+ * Adicionar à comanda a partir de qualquer seção. Dono: S4.
  *
  *   const addToCart = useAddToCart();
  *   <button onClick={(e) => addToCart({ productId: "o-atica" }, { source: photoRef.current })}>Quero esse</button>
@@ -13,6 +13,7 @@ import { notify } from "@/components/ui/notify";
 import { getProduct } from "@/content/menu";
 import { fill, ui } from "@/content/ui";
 import { useCart, type CartLineInput } from "@/lib/cart/store";
+import { defaultSelections } from "./defaults";
 import { flyToCart } from "./fly-to-cart";
 
 export interface AddToCartOptions {
@@ -37,8 +38,12 @@ export function useAddToCart() {
         console.warn(`[comanda] produto desconhecido: ${input.productId}`);
         return null;
       }
-      const lineId = add(input);
-      void flyToCart(options.source, { image: options.image ?? assetUrl(product.cutout ?? product.image) });
+      // sem escolhas, valem as padrão: todo "+" gera a mesma linha do detalhe
+      const lineId = add({ ...input, selections: input.selections ?? defaultSelections(product) });
+      void flyToCart(options.source, {
+        image: options.image ?? assetUrl(product.cutout ?? product.image),
+        round: !options.image && !product.cutout,
+      });
       if (!options.silent) notify(fill(ui.cart.added, { name: product.name }));
       if (options.openCart) open();
       return lineId;

@@ -1,3 +1,4 @@
+/* Aviso: um canhoto de comanda, picotado nas laterais. */
 .region {
   position: fixed;
   left: 50%;
@@ -12,18 +13,37 @@
 }
 
 .toast {
-  padding: 0.85rem 1.2rem 0.8rem;
+  --notch: 7px;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1.5rem 0.8rem;
   background: var(--c-papel);
   color: var(--c-carvao);
-  border: 1.5px dashed var(--c-carvao);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: var(--step--1);
   letter-spacing: 0.02em;
   text-transform: uppercase;
+  -webkit-mask:
+    radial-gradient(var(--notch) at 0 50%, #0000 97%, #000) left / 51% 18px repeat-y,
+    radial-gradient(var(--notch) at 100% 50%, #0000 97%, #000) right / 51% 18px repeat-y;
+  mask:
+    radial-gradient(var(--notch) at 0 50%, #0000 97%, #000) left / 51% 18px repeat-y,
+    radial-gradient(var(--notch) at 100% 50%, #0000 97%, #000) right / 51% 18px repeat-y;
+}
+
+/* gota-cedilha como marcador */
+.toast::before {
+  content: "";
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 0 50% 50% 50%;
+  background: var(--c-brasa);
+  transform: rotate(45deg);
 }
 
 .toast[data-tone="info"] {
   background: var(--c-carvao);
   color: var(--c-papel);
-  border-color: var(--c-papel);
 }

@@ -1,9 +1,13 @@
-/* Botão — versão da Fase 0. S4 refina (microinterações, prensar ao clicar). */
+/* Botão: no hover o molho sobe por dentro; no clique, o botão é prensado. */
 .button {
   --btn-bg: var(--c-cheddar);
   --btn-fg: var(--c-carvao);
   --btn-line: transparent;
+  --btn-fill: var(--c-brasa);
+  --btn-fill-fg: var(--c-carvao);
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -24,12 +28,26 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    transform 0.3s var(--ease-out),
-    background-color 0.25s,
-    color 0.25s;
+    transform 0.45s var(--ease-smash),
+    color 0.25s 0.05s;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   user-select: none;
+}
+
+/* gota que sobe: um disco largo que nasce abaixo do botão */
+.button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 220%;
+  border-radius: 48% 52% 0 0 / 30% 34% 0 0;
+  background: var(--btn-fill);
+  transform: translateY(101%);
+  transition: transform 0.55s var(--ease-out);
 }
 
 .label {
@@ -50,12 +68,16 @@
 :global([data-theme="cheddar"]) .primary {
   --btn-bg: var(--c-carvao);
   --btn-fg: var(--c-cheddar);
+  --btn-fill: var(--c-papel);
+  --btn-fill-fg: var(--c-carvao);
 }
 
 .ghost {
   --btn-bg: transparent;
   --btn-fg: currentColor;
   --btn-line: currentColor;
+  --btn-fill: var(--fg, var(--c-papel));
+  --btn-fill-fg: var(--bg, var(--c-carvao));
 }
 
 .ticket {
@@ -67,22 +89,44 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .button:hover {
+  .button:hover:not(:disabled) {
+    color: var(--btn-fill-fg);
     transform: translateY(-2px);
   }
-  .ghost:hover {
-    --btn-bg: var(--fg, currentColor);
-    --btn-fg: var(--bg, var(--c-carvao));
+  .button:hover:not(:disabled)::before {
+    transform: translateY(-20%);
   }
 }
 
-.button:active {
-  transform: scale(0.96, 0.92);
+/* prensa */
+.button:active:not(:disabled) {
+  transform: scale(1.04, 0.86);
+  transition-duration: 0.08s;
 }
 
 .button:disabled,
 .button[aria-disabled="true"] {
   opacity: 0.45;
   cursor: not-allowed;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button::before {
+    transition: none;
+  }
+  .button:hover:not(:disabled),
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+:global(html[data-motion="reduce"]) .button,
+:global(html[data-motion="reduce"]) .button::before {
+  transition: none;
+}
+
+:global(html[data-motion="reduce"]) .button:active {
   transform: none;
 }

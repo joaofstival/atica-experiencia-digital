@@ -1,0 +1,84 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-toast) + 1);
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.root[data-active] {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.gota,
+.disco,
+.corte {
+  display: none;
+  position: absolute;
+}
+
+/* cheddar com as gotas passando das bordas */
+.gota {
+  top: -14%;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 128%;
+  fill: var(--c-cheddar);
+}
+
+.disco {
+  top: -55px;
+  left: -55px;
+  width: 110px;
+  height: 110px;
+  max-width: none;
+  overflow: visible;
+  fill: var(--c-brasa);
+}
+
+/* lâmina: um paralelogramo com o fio em brasa */
+.corte {
+  top: 0;
+  left: -15%;
+  width: 130%;
+  height: 100%;
+  background: var(--c-carvao);
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+}
+
+.corte::before,
+.corte::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c-brasa);
+  clip-path: polygon(12% 0, 13.2% 0, 1.2% 100%, 0 100%);
+}
+
+.corte::after {
+  clip-path: polygon(98.8% 0, 100% 0, 88% 100%, 86.8% 100%);
+}
+
+.word {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  margin-top: -0.43em;
+  font-size: var(--step-6);
+  font-weight: 900;
+  text-align: center;
+}
+
+.root[data-variant="gota"] .word,
+.root[data-variant="disco"] .word {
+  color: var(--c-carvao);
+}
+
+.root[data-variant="corte"] .word {
+  color: var(--c-papel);
+}

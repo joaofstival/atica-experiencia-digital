@@ -1,0 +1,69 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* o disco fica abaixo e à direita da seta para não esconder o alvo */
+.disc {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  padding: 8px;
+  background: var(--c-cheddar);
+  color: var(--c-carvao);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  /* borda rendada: a beira de um smash prensado */
+  -webkit-mask:
+    radial-gradient(farthest-side, #000 98%, #0000) 50% 50% / 86% 86% no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 50% 4% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 74% 10% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 91% 27% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 96% 50% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 90% 75% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 73% 91% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 50% 96% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 25% 90% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 9% 73% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 4% 50% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 10% 25% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 27% 9% / 14px 14px no-repeat;
+  mask:
+    radial-gradient(farthest-side, #000 98%, #0000) 50% 50% / 86% 86% no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 50% 4% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 74% 10% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 91% 27% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 96% 50% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 90% 75% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 73% 91% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 50% 96% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 25% 90% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 9% 73% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 4% 50% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 10% 25% / 14px 14px no-repeat,
+    radial-gradient(circle 7px, #000 98%, #0000) 27% 9% / 14px 14px no-repeat;
+  transform: scale(0) rotate(-40deg);
+  transform-origin: 0 0;
+  transition: transform 0.35s var(--ease-smash);
+}
+
+.cursor[data-on] .disc {
+  transform: scale(1) rotate(0);
+}
+
+.cursor[data-on][data-down] .disc {
+  transform: scale(1.12, 0.82);
+}

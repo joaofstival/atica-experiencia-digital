@@ -1,0 +1,492 @@
+.root {
+  padding-bottom: var(--space-l);
+}
+
+/* ---------- a bandeja ---------- */
+.stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-s);
+  padding: calc(var(--header-h) + var(--space-2xs)) var(--gutter) var(--space-s);
+  overflow: clip;
+  /* os z-index da cena não passam por cima do header nem da comanda */
+  isolation: isolate;
+}
+
+/* desktop: o combo fica ao lado da bandeja, na mesma cena */
+@media (min-width: 1024px) {
+  .stage {
+    display: grid;
+    grid-template-areas:
+      "head head"
+      "tray combo";
+    grid-template-columns: minmax(0, 1fr) clamp(250px, 22vw, 320px);
+    align-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .head {
+    grid-area: head;
+  }
+  .tray {
+    grid-area: tray;
+  }
+  .combo {
+    grid-area: combo;
+    align-self: end;
+  }
+}
+
+/* o título fica na frente: a comida passa por trás enquanto cai */
+.head {
+  position: relative;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+
+@media (min-width: 1200px) {
+  .head {
+    flex-wrap: nowrap;
+  }
+}
+
+.kicker {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+  text-transform: uppercase;
+}
+
+.title {
+  --wdth: 110;
+  font-size: min(var(--step-6), 11.5vw);
+  font-weight: 900;
+}
+
+.intro {
+  max-width: 34ch;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: var(--step-1);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.seal {
+  display: block;
+  width: fit-content;
+  margin-top: 0.6rem;
+  padding: 0.2rem 0.55rem;
+  border: 1.5px dashed currentColor;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  font-style: normal;
+  text-transform: uppercase;
+}
+
+.tray {
+  position: relative;
+  width: 100%;
+  margin-inline: auto;
+  aspect-ratio: 4 / 5;
+}
+
+/* bandeja de chapa: borda escura, forro de papel com a marca impressa */
+.tray::before {
+  content: "";
+  position: absolute;
+  inset: 8% 0 0;
+  border: clamp(10px, 1.6vw, 22px) solid var(--c-fuligem);
+  border-radius: clamp(24px, 4vw, 56px);
+  background: #e4d3b4;
+  box-shadow:
+    inset 0 8px 18px rgb(20 16 13 / 0.25),
+    0 22px 30px -14px rgb(20 16 13 / 0.45);
+}
+
+.liner {
+  position: absolute;
+  inset: 12% 4% 5%;
+  overflow: hidden;
+  color: #8a3413;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(0.8rem, 1.4vw, 1.2rem);
+  font-variation-settings: "wdth" 130;
+  font-weight: 900;
+  line-height: 2.6;
+  opacity: 0.2;
+  transform: rotate(-3deg);
+  user-select: none;
+}
+
+.tray ul {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: absolute;
+  z-index: var(--mz);
+  top: calc(var(--my) * 1%);
+  left: calc(var(--mx) * 1%);
+  width: calc(var(--mw) * 1%);
+  translate: -50% -50%;
+}
+
+.food {
+  position: relative;
+  display: block;
+  rotate: var(--r);
+  transform-origin: 50% 100%;
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+}
+
+.shadow {
+  position: absolute;
+  bottom: -4%;
+  left: 8%;
+  width: 84%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(20 16 13 / 0.42), transparent);
+}
+
+.tag {
+  position: absolute;
+  bottom: -0.6rem;
+  left: 50%;
+  z-index: 1;
+  padding: 0.3rem 0.55rem;
+  translate: -50% 0;
+  rotate: -2deg;
+  background: var(--c-papel);
+  color: var(--c-carvao);
+  border: 1.5px dashed var(--c-carvao);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(0.55rem, 0.9vw, 0.75rem);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* no celular os nomes ficam na prateleira, logo abaixo */
+@media (max-width: 767.98px) {
+  .tag {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .tray {
+    width: min(100%, max(640px, calc((100svh - var(--header-h) - 240px) * 2)));
+    aspect-ratio: 2 / 1;
+  }
+  .title {
+    --wdth: 130;
+    font-size: min(var(--step-6), 12svh);
+  }
+  .intro {
+    font-size: var(--step-0);
+  }
+  .item {
+    z-index: var(--z);
+    top: calc(var(--y) * 1%);
+    left: calc(var(--x) * 1%);
+    width: calc(var(--w) * 1%);
+  }
+}
+
+/* ---------- prateleira ---------- */
+.shelf {
+  margin-top: var(--space-2xs);
+}
+
+.shelfHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-m);
+  padding-inline: var(--gutter);
+}
+
+.shelfHead h3 {
+  font-size: var(--step-3);
+}
+
+.arrows {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.arrows button {
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.arrows button[aria-disabled="true"] {
+  opacity: 0.3;
+}
+
+.scroller {
+  overflow-x: auto;
+  padding: var(--space-2xs) var(--gutter);
+  scrollbar-width: none;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.scroller[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scroller {
+    cursor: grab;
+  }
+}
+
+.scroller ul {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: clamp(170px, 20vw, 270px);
+  padding-inline: 0.9rem;
+}
+
+/* a tábua da prateleira: os itens se apoiam nela */
+.cardPhoto {
+  position: relative;
+  height: clamp(110px, 19svh, 220px);
+  margin: 0 -0.9rem 0.9rem;
+  border-bottom: 10px solid var(--c-carvao);
+}
+
+.cardPhoto img {
+  object-fit: contain;
+  object-position: bottom;
+  padding: 0 0.9rem;
+  transform-origin: 50% 100%;
+  transition: transform 0.45s var(--ease-smash);
+  -webkit-user-drag: none;
+}
+
+.card:hover .cardPhoto img {
+  transform: scale(1.05, 0.97) translateY(-6px);
+}
+
+.card h4 {
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--step-1);
+  font-variation-settings: "wdth" 110;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.card p {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+}
+
+.cardBuy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 700;
+}
+
+.cardBuy button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--c-carvao);
+  color: var(--c-cheddar);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform 0.4s var(--ease-smash),
+    background-color 0.2s;
+}
+
+.cardBuy button:hover {
+  background: var(--c-brasa);
+  color: var(--c-carvao);
+}
+
+.cardBuy button:active {
+  transform: scale(1.18, 0.78);
+}
+
+/* ---------- combo ---------- */
+.combo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2xs) var(--space-s);
+  padding: var(--space-s);
+  background: var(--c-cheddar);
+  color: var(--c-carvao);
+}
+
+.comboPhotos {
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comboPhotos li {
+  position: relative;
+  width: 44px;
+  height: 56px;
+}
+
+.comboPhotos li + li {
+  margin-left: -6px;
+}
+
+.comboPhotos img {
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.comboText h3 {
+  font-size: var(--step-2);
+}
+
+.comboText p {
+  display: none;
+}
+
+.combo button {
+  --btn-bg: var(--c-carvao);
+  --btn-fg: var(--c-cheddar);
+  --btn-fill: var(--c-papel);
+  --btn-fill-fg: var(--c-carvao);
+  grid-column: 1 / -1;
+  white-space: normal;
+}
+
+@media (min-width: 768px) {
+  .comboPhotos li {
+    width: 80px;
+    height: 90px;
+  }
+  .comboText p {
+    display: block;
+    margin-top: 0.4rem;
+  }
+  .combo button {
+    justify-self: start;
+  }
+}
+
+/* na coluna ao lado da bandeja, vira um cartaz vertical */
+@media (min-width: 1024px) {
+  .combo {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .comboPhotos li {
+    width: 84px;
+    height: clamp(80px, 14svh, 130px);
+  }
+  .comboText h3 {
+    font-size: var(--step-3);
+  }
+}
+
+/* celular: cena curta (bandeja mais baixa, texto e prateleira compactos) */
+@media (max-width: 767.98px) {
+  .root {
+    padding-bottom: var(--space-2xs);
+  }
+  .stage {
+    gap: var(--space-2xs);
+    padding-top: var(--header-h);
+  }
+  .intro {
+    font-size: var(--step-0);
+  }
+  .seal {
+    margin-top: 0.3rem;
+  }
+  .tray {
+    aspect-ratio: 5 / 4;
+  }
+  .shelfHead p,
+  .card p {
+    display: none;
+  }
+  .cardPhoto {
+    height: 112px;
+    margin-bottom: 0.5rem;
+  }
+  .combo {
+    gap: 0.4rem 0.6rem;
+    padding: 0.7rem;
+  }
+  .comboText {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .comboText h3 {
+    font-size: var(--step-1);
+  }
+  .comboPhotos li {
+    width: 38px;
+    height: 46px;
+  }
+  .combo button {
+    grid-column: 2;
+    padding-inline: 0.8rem;
+    font-size: var(--step--1);
+  }
+  .card h4 {
+    font-size: var(--step-0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardPhoto img,
+  .cardBuy button {
+    transition: none;
+  }
+}
+
+:global(html[data-motion="reduce"]) .cardPhoto img,
+:global(html[data-motion="reduce"]) .cardBuy button {
+  transition: none;
+}
