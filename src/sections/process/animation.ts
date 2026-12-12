@@ -1,9 +1,34 @@
 import type { ProcessStep } from "@/content/sections/process";
+import type { FrameSequenceAsset } from "@/content/types";
 import { pad } from "@/lib/format";
 import { gsap } from "@/lib/gsap";
 import { ease, type MotionConditions } from "@/lib/motion";
 
 export const clock = (seconds: number) => `${pad(Math.floor(seconds / 60))}:${pad(Math.floor(seconds % 60))}`;
+
+export const frameUrl = (asset: FrameSequenceAsset, index: number) =>
+  asset.pattern.replace("{i}", pad(index + 1, asset.pad));
+
+/**
+ * Baixa frames e imagens quando o palco se aproxima. O FrameSequence só começa quando o
+ * próprio canvas aparece, e ele fica escondido pelo clip-path até a íris abrir.
+ */
+function preload(stage: HTMLElement, steps: ProcessStep[]) {
+  const io = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      stage.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
+      for (const { media } of steps) {
+        const frames = media.frames;
+        if (frames) for (let i = 0; i < frames.count; i++) new Image().src = frameUrl(frames, i);
+      }
+    },
+    { rootMargin: "200% 0px" },
+  );
+  io.observe(stage);
+  return () => io.disconnect();
+}
 
 /** borda de vapor: mesma quantidade de pontos para o clip-path interpolar */
 const vapor = (y: number) => {
@@ -59,7 +84,7 @@ export function processTimeline(root: HTMLElement, { isDesktop, reduce }: Motion
     scrollTrigger: {
       trigger: stage,
       start: "top top",
-      end: isDesktop ? "+=380%" : "+=300%",
+      end: isDesktop ? "+=245%" : "+=110%",
       scrub: 0.5,
       pin: true,
       anticipatePin: 1,
@@ -69,7 +94,7 @@ export function processTimeline(root: HTMLElement, { isDesktop, reduce }: Motion
       const v = seconds(t) as { s: number; c: number };
       timer.textContent = clock(v.s);
       temp.textContent = String(Math.round(v.c));
-      stage.style.setProperty("--heat", String(Math.max(0, (v.c - 40) / 190)));
+      stage.style.setProperty("--heat", String(Math.max(0, (v.c - 180) / 55)));
       const step = Math.min(steps.length, Math.floor(t + 0.15));
       if (step !== current) {
         current = step;
@@ -121,4 +146,6 @@ export function processTimeline(root: HTMLElement, { isDesktop, reduce }: Motion
   );
   tl.fromTo(one("[data-wrapped-title]"), { "--wdth": 150, scale: 1.2 }, { "--wdth": 90, scale: 1, duration: 0.45, ease: ease.empilha }, 5.2);
   tl.to({}, { duration: 0.3 }, 5.7);
+
+  return preload(stage, steps);
 }

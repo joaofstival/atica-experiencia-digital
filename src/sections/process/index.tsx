@@ -8,7 +8,7 @@ import { LazyVideo } from "@/components/media/LazyVideo";
 import { Media } from "@/components/media/Media";
 import { processContent } from "@/content/sections/process";
 import { useSectionMotion } from "@/lib/motion";
-import { clock, processTimeline } from "./animation";
+import { clock, frameUrl, processTimeline } from "./animation";
 import styles from "./process.module.css";
 
 const { title, steps, wrapped, labels } = processContent;
@@ -35,7 +35,12 @@ export function ProcessSection({ meta }: SectionProps) {
           {steps.map((step, i) => (
             <li key={step.id} className={styles.step} data-step={step.transition}>
               <div className={styles.media}>
-                <div className={styles.mediaInner} data-media>
+                <div
+                  className={styles.mediaInner}
+                  data-media
+                  // o primeiro frame fica por baixo do canvas: o passo nunca entra em preto
+                  style={step.media.frames ? { backgroundImage: `url(${frameUrl(step.media.frames, 0)})` } : undefined}
+                >
                   {step.media.frames ? (
                     <FrameSequence ref={sequence} frames={step.media.frames} />
                   ) : (
@@ -51,7 +56,7 @@ export function ProcessSection({ meta }: SectionProps) {
                   {step.caption}
                 </p>
                 <p className={clsx("t-mono", styles.readout)}>
-                  {clock(step.seconds)} · {step.temperature}°
+                  {clock(step.seconds)} · {labels.temperature.toLowerCase()} {step.temperature}°
                 </p>
               </div>
             </li>

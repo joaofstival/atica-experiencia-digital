@@ -41,7 +41,7 @@ export interface ProcessStep {
   caption: string;
   /** segundos no cronômetro ao chegar neste passo (ilustrativo) */
   seconds: number;
-  /** temperatura em °C (ilustrativa) */
+  /** temperatura da chapa em °C (ilustrativa; fica quente o tempo todo) */
   temperature: number;
   media: { video?: VideoAsset; frames?: FrameSequenceAsset };
   transition: ProcessTransition;
@@ -63,7 +63,7 @@ export const processContent: ProcessContent = {
       title: "Bola",
       caption: "Carne moída, porcionada e solta. Sem apertar antes da hora.",
       seconds: 0,
-      temperature: 4,
+      temperature: 200,
       media: {
         video: clip("bola", "Mãos com luvas soltando carne moída numa bandeja", pexels("rami hassan", "mincing-ground-meat-with-gloved-hands-39519845")),
       },
@@ -74,7 +74,7 @@ export const processContent: ProcessContent = {
       title: "Smash",
       caption: "Encostou na chapa, prensa. Depois é deixar quieto até soltar.",
       seconds: 25,
-      temperature: 220,
+      temperature: 230,
       media: { frames: smashFrames },
       transition: "iris",
     },
@@ -83,7 +83,7 @@ export const processContent: ProcessContent = {
       title: "Crosta",
       caption: "Crosta é sabor. Escura na beirada, suculenta no meio.",
       seconds: 110,
-      temperature: 230,
+      temperature: 225,
       media: { video: clip("crosta", "Disco de carne chiando com crosta escura", pexels("CHRISTOPER ESPERANZA", "cooking-a-patty-5081458")) },
       transition: "cortina",
     },
@@ -92,7 +92,7 @@ export const processContent: ProcessContent = {
       title: "Queijo",
       caption: "Vai por cima e o vapor termina o serviço.",
       seconds: 165,
-      temperature: 180,
+      temperature: 210,
       media: {
         video: clip("queijo", "Queijo sendo colocado sobre a carne na chapa", pexels("Ozan Çelik", "sizzling-burgers-with-melted-cheese-on-grill-34803863")),
       },
@@ -103,7 +103,7 @@ export const processContent: ProcessContent = {
       title: "Papel",
       caption: "Monta, fecha no papel e entrega enquanto ainda faz barulho.",
       seconds: 230,
-      temperature: 65,
+      temperature: 200,
       media: {
         video: clip("embrulho", "Mãos embrulhando um hambúrguer em papel pardo", pexels("cottonbro studio", "a-person-is-cutting-a-piece-of-paper-with-scissors-4253724")),
       },
@@ -119,5 +119,5 @@ export const processContent: ProcessContent = {
     title: "Fechado.",
     text: "Quente, no papel, do jeito que sai da chapa.",
   },
-  labels: { timer: "Cronômetro", temperature: "Temperatura", seal: "Dados ilustrativos" },
+  labels: { timer: "Cronômetro", temperature: "Chapa", seal: "Dados ilustrativos" },
 };

@@ -55,6 +55,8 @@
 .mediaInner {
   position: absolute;
   inset: 0;
+  background-position: center;
+  background-size: cover;
 }
 
 .copy {
