@@ -3,7 +3,6 @@
  * Prateleira: rolagem horizontal nativa (toque e teclado) com arrasto de mouse e inércia.
  */
 import { useRef, useState } from "react";
-import { defaultSelections } from "@/components/cart/defaults";
 import { useAddToCart } from "@/components/cart/useAddToCart";
 import { Media } from "@/components/media/Media";
 import { sidesContent } from "@/content/sections/sides";
@@ -115,7 +114,7 @@ export function Shelf({ products }: { products: Product[] }) {
                   data-cursor={content.cursorAdd}
                   onClick={(event) =>
                     addToCart(
-                      { productId: product.id, selections: defaultSelections(product) },
+                      { productId: product.id },
                       { source: event.currentTarget.closest("li")?.querySelector<HTMLElement>(`.${styles.cardPhoto}`) },
                     )
                   }

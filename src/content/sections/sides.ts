@@ -40,12 +40,12 @@ export const sidesContent: SidesContent = {
     { productId: "limonada-hortela", x: 18, y: 32, w: 22, rotate: 2 },
   ],
   trayMobile: [
-    { productId: "fritas-da-casa", x: 36, y: 74, w: 64, rotate: -6 },
-    { productId: "aneis-de-cebola", x: 67, y: 54, w: 54, rotate: 5 },
-    { productId: "shake-chocolate", x: 58, y: 24, w: 22, rotate: 3 },
-    { productId: "fritas-cheddar-bacon", x: 81, y: 79, w: 30, rotate: -6 },
-    { productId: "shake-morango", x: 80, y: 27, w: 27, rotate: 4 },
-    { productId: "limonada-hortela", x: 28, y: 34, w: 46, rotate: -3 },
+    { productId: "fritas-da-casa", x: 34, y: 75, w: 56, rotate: -6 },
+    { productId: "aneis-de-cebola", x: 67, y: 55, w: 46, rotate: 5 },
+    { productId: "shake-chocolate", x: 56, y: 27, w: 17, rotate: 3 },
+    { productId: "fritas-cheddar-bacon", x: 80, y: 78, w: 28, rotate: -6 },
+    { productId: "shake-morango", x: 80, y: 30, w: 21, rotate: 4 },
+    { productId: "limonada-hortela", x: 27, y: 35, w: 37, rotate: -3 },
   ],
   shelf: {
     title: "Na prateleira",

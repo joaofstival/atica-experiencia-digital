@@ -6,7 +6,6 @@
  */
 import { useRef, type CSSProperties } from "react";
 import { useAddToCart } from "@/components/cart/useAddToCart";
-import { defaultSelections } from "@/components/cart/defaults";
 import type { SectionProps } from "@/components/layout/SectionShell";
 import { Media } from "@/components/media/Media";
 import { Button } from "@/components/ui/Button";
@@ -85,11 +84,11 @@ export function SidesSection({ meta }: SectionProps) {
             })}
           </ul>
         </div>
+
+        {content.combo && <Combo combo={content.combo} />}
       </div>
 
       <Shelf products={found(content.productIds)} />
-
-      {content.combo && <Combo combo={content.combo} />}
     </div>
   );
 }
@@ -121,7 +120,7 @@ function Combo({ combo }: { combo: NonNullable<typeof content.combo> }) {
             window.setTimeout(
               () =>
                 addToCart(
-                  { productId: product.id, selections: defaultSelections(product) },
+                  { productId: product.id },
                   { source: sources?.[index], silent: index < products.length - 1 },
                 ),
               index * 140,

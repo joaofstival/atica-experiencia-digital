@@ -10,14 +10,15 @@ export function trayTimeline(root: HTMLElement, { isDesktop, reduce }: MotionCon
   const items = Array.from(tray.querySelectorAll<HTMLElement>("[data-item]"));
 
   if (isDesktop) {
-    ScrollTrigger.create({ trigger: stage, start: "top top", end: "+=50%", pin: true, anticipatePin: 1 });
+    ScrollTrigger.create({ trigger: stage, start: "top top", end: "+=15%", pin: true, anticipatePin: 1 });
   }
 
   const timeline = gsap.timeline({
     scrollTrigger: {
       trigger: isDesktop ? stage : tray,
-      start: isDesktop ? "top 55%" : "top 80%",
-      end: isDesktop ? () => `+=${window.innerHeight * 1.02}` : "bottom 75%",
+      start: isDesktop ? "top 70%" : "top 85%",
+      // no desktop, o último item assenta ainda com o palco preso
+      end: isDesktop ? () => `+=${window.innerHeight * 0.82}` : "bottom 60%",
       scrub: 0.4,
       invalidateOnRefresh: true,
     },
