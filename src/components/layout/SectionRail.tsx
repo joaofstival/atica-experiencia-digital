@@ -4,7 +4,10 @@
  *
  * Lê `sections` (só as com inRail), marca o capítulo que cruza o meio da tela e rola até
  * ele. No mobile vira uma barra de progresso fina no topo. Renderizado só na home.
+ * Em cenas de tela cheia (elemento com data-rail="collapse" no meio da tela) ele se
+ * recolhe, e volta se receber foco pelo teclado.
  */
+import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { Drop } from "@/components/brand/Drop";
@@ -16,6 +19,7 @@ const chapters = sections.filter((s) => s.inRail);
 
 export function SectionRail() {
   const [active, setActive] = useState<string>(chapters[0]?.id ?? "");
+  const [collapsed, setCollapsed] = useState(false);
   const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,6 +33,12 @@ export function SectionRail() {
         if (el && el.getBoundingClientRect().top <= middle) current = chapter.id;
       }
       if (current) setActive(current);
+      setCollapsed(
+        Array.from(document.querySelectorAll('[data-rail="collapse"]')).some((el) => {
+          const box = el.getBoundingClientRect();
+          return box.top <= middle && box.bottom >= middle;
+        }),
+      );
       const max = document.documentElement.scrollHeight - window.innerHeight;
       bar.current?.style.setProperty("--progress", String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
     };
@@ -55,7 +65,10 @@ export function SectionRail() {
 
   return (
     <>
-      <nav className={styles.rail} aria-label="Capítulos">
+      <nav
+        className={clsx(styles.rail, collapsed && styles.collapsed)}
+        aria-label="Capítulos"
+      >
         <ol role="list">
           {chapters.map((chapter, index) => (
             <li key={chapter.id}>

@@ -1,31 +1,47 @@
 .rail {
   position: fixed;
   top: 50%;
-  right: calc(var(--gutter) * 0.5);
+  right: calc(var(--gutter) * 0.25);
   z-index: var(--z-rail);
   translate: 0 -50%;
+  padding: 0.4rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--page-fg) 22%, transparent);
+  border-radius: 999px;
+  background: var(--page-bg);
   color: var(--page-fg);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: var(--step--2);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  text-shadow: 0 0 6px var(--page-bg), 0 0 12px var(--page-bg);
+  /* fundo e texto andam juntos com o tema (variáveis animadas no <html>) */
+  transition: opacity 0.3s;
+}
+
+/* sobre foto em tela cheia o índice sai de cena; o foco do teclado o traz de volta */
+.collapsed:not(:focus-within) {
+  opacity: 0;
   pointer-events: none;
 }
 
 .item {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.6rem;
+  gap: 0.35rem;
   min-height: 28px;
-  padding-inline-start: 0.5rem;
   color: inherit;
   text-decoration: none;
-  pointer-events: auto;
 }
 
+/* o rótulo abre para fora da cápsula */
 .label {
+  position: absolute;
+  right: calc(100% + 0.9rem);
+  padding: 0.15rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--page-fg) 22%, transparent);
+  background: var(--page-bg);
+  white-space: nowrap;
   opacity: 0;
   transform: translateX(8px);
   transition:
@@ -57,10 +73,9 @@
   transform: none;
 }
 
-.item[aria-current] .label {
-  padding: 0.15rem 0.45rem;
-  background: var(--page-bg);
-  text-shadow: none;
+/* um rótulo por vez: apontar outro capítulo esconde o do atual */
+.rail:has(.item:is(:hover, :focus-visible)) .item[aria-current]:not(:hover, :focus-visible) .label {
+  opacity: 0;
 }
 
 .item[aria-current] .number {
@@ -112,12 +127,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .rail,
   .label,
   .drop {
     transition: none;
   }
 }
 
-:global(html[data-motion="reduce"]) :is(.label, .drop) {
+:global(html[data-motion="reduce"]) :is(.rail, .label, .drop) {
   transition: none;
 }

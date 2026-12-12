@@ -2,20 +2,37 @@
 /**
  * Header. Dono: S1.
  *
- * Some ao descer e volta ao subir; a cor acompanha o tema da página (--page-fg).
+ * Some ao descer e volta ao subir. No topo é transparente; rolando, ganha fundo sólido
+ * com as cores do tema que está na tela (contraste garantido pelos pares de cada tema).
  * No mobile, a navegação vira um painel (foco preso, ESC, scroll travado).
  */
 import clsx from "clsx";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { KeyboardEvent, MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { ComponentProps, KeyboardEvent, MouseEvent } from "react";
 import { Drop } from "@/components/brand/Drop";
 import { Logo } from "@/components/brand/Logo";
 import { CartButton } from "@/components/cart/CartButton";
+import { TransitionLink } from "@/components/ui/TransitionLink";
 import { brand } from "@/content/brand";
 import { navigation } from "@/content/navigation";
 import { lockScroll, scrollToTarget, unlockScroll } from "@/lib/smooth-scroll";
 import styles from "./Header.module.css";
+
+function subscribeTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributeFilter: ["data-page-theme"] });
+  return () => observer.disconnect();
+}
+
+/** Tema da seção que está na tela (gravado em <html> pelo ThemeScroller). */
+function usePageTheme(): string {
+  return useSyncExternalStore(
+    subscribeTheme,
+    () => document.documentElement.dataset.pageTheme ?? brand.defaultTheme,
+    () => brand.defaultTheme,
+  );
+}
 
 /** Esconde ao rolar para baixo; mostra ao subir e no topo. */
 function useHideOnScroll() {
@@ -46,8 +63,14 @@ function useHideOnScroll() {
   return state;
 }
 
+/** Âncoras usam o Link comum; o que muda de página ganha a transição. */
+function NavLink(props: ComponentProps<typeof Link> & { href: string }) {
+  return props.href.includes("#") ? <Link {...props} /> : <TransitionLink {...props} />;
+}
+
 export function Header() {
   const { hidden, scrolled } = useHideOnScroll();
+  const theme = usePageTheme();
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -102,18 +125,19 @@ export function Header() {
     <>
       <header
         className={clsx(styles.header, hidden && !open && styles.hidden, scrolled && styles.scrolled)}
+        data-theme={theme}
       >
-        <Link href="/" className={styles.home} aria-label={`${brand.name}, início`}>
+        <TransitionLink href="/" className={styles.home} aria-label={`${brand.name}, início`}>
           <Logo decorative />
-        </Link>
+        </TransitionLink>
         <nav aria-label="Principal" className={styles.nav}>
           <ul role="list">
             {navigation.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={styles.link}>
+                <NavLink href={item.href} className={styles.link}>
                   {item.label}
                   <Drop className={styles.linkDrop} />
-                </Link>
+                </NavLink>
               </li>
             ))}
           </ul>
@@ -156,9 +180,9 @@ export function Header() {
             <ul role="list" className={styles.panelList}>
               {navigation.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} onClick={(e) => onPanelLink(e, item.href)}>
+                  <NavLink href={item.href} onClick={(e) => onPanelLink(e, item.href)}>
                     {item.label}
-                  </Link>
+                  </NavLink>
                 </li>
               ))}
             </ul>

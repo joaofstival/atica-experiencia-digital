@@ -251,9 +251,12 @@
 }
 
 @media (max-width: 767.98px) {
+  .page {
+    padding-top: 2svh;
+  }
   .row,
   .row[data-row] {
-    margin-top: var(--space-m);
+    margin-top: var(--space-s);
     display: flex;
     align-items: center;
     gap: var(--space-s);
@@ -268,24 +271,31 @@
   .shout,
   .row[data-row="2"] .shout {
     --wdth: 76;
-    font-size: clamp(2.2rem, 11vw, 3.5rem);
+    font-size: clamp(2rem, 10vw, 3.25rem);
   }
   .note {
     font-size: var(--step-1);
   }
   .row .figure {
-    flex: 0 0 36%;
+    flex: 0 0 34%;
   }
-  .row .shot {
+  .row[data-row] .shot {
     height: auto;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1;
   }
   .figure figcaption {
     font-size: var(--step--1);
     line-height: 1.2;
   }
   .row[data-row="5"] .shout {
-    font-size: clamp(3rem, 15vw, 5rem);
+    font-size: clamp(2.6rem, 13vw, 4.5rem);
+  }
+  .stats {
+    margin-top: var(--space-s);
+    padding-block: var(--space-xs, 0.75rem);
+  }
+  .stat dd {
+    font-size: var(--step-4);
   }
 }
 

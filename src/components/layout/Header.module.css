@@ -9,28 +9,20 @@
   padding-inline: var(--gutter);
   color: var(--page-fg);
   --logo-drop: var(--page-accent);
-  transition: transform 0.45s var(--ease-out);
+  border-bottom: 1px solid transparent;
+  transition:
+    transform 0.45s var(--ease-out),
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
 }
 
-/* véu curto para o header continuar legível sobre fotos */
-.header::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 -28px;
-  z-index: -1;
-  background: linear-gradient(
-    to bottom,
-    var(--page-bg),
-    color-mix(in srgb, var(--page-bg) 70%, transparent) 45%,
-    transparent
-  );
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s;
-}
-
-.scrolled::before {
-  opacity: 1;
+/* rolando, o conteúdo passa por trás de uma faixa sólida, no par de cores do tema */
+.scrolled {
+  background: var(--bg);
+  color: var(--fg);
+  border-bottom-color: var(--line);
+  --logo-drop: var(--accent);
 }
 
 .hidden {
@@ -79,7 +71,7 @@
   width: 7px;
   height: 10px;
   translate: -50% 0;
-  fill: var(--page-accent);
+  fill: var(--logo-drop);
   transform: translateY(-6px) scale(0);
   transform-origin: 50% 0;
   transition: transform 0.35s var(--ease-smash);
