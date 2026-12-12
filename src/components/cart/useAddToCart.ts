@@ -13,6 +13,7 @@ import { notify } from "@/components/ui/notify";
 import { getProduct } from "@/content/menu";
 import { fill, ui } from "@/content/ui";
 import { useCart, type CartLineInput } from "@/lib/cart/store";
+import { defaultSelections } from "./defaults";
 import { flyToCart } from "./fly-to-cart";
 
 export interface AddToCartOptions {
@@ -37,7 +38,8 @@ export function useAddToCart() {
         console.warn(`[comanda] produto desconhecido: ${input.productId}`);
         return null;
       }
-      const lineId = add(input);
+      // sem escolhas, valem as padrão: todo "+" gera a mesma linha do detalhe
+      const lineId = add({ ...input, selections: input.selections ?? defaultSelections(product) });
       void flyToCart(options.source, {
         image: options.image ?? assetUrl(product.cutout ?? product.image),
         round: !options.image && !product.cutout,

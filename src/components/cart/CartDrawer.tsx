@@ -17,7 +17,6 @@ import { useCart, type CartLine } from "@/lib/cart/store";
 import { formatMoney } from "@/lib/format";
 import { useReducedMotion } from "@/lib/motion";
 import { lockScroll, unlockScroll } from "@/lib/smooth-scroll";
-import { defaultSelections } from "./defaults";
 import { RollingNumber } from "./RollingNumber";
 import { useAddToCart } from "./useAddToCart";
 import styles from "./CartDrawer.module.css";
@@ -256,7 +255,7 @@ function Upsell({ lines }: { lines: CartLine[] }) {
               aria-label={fill(ui.cart.upsellAdd, { name: product.name, price: formatMoney(product.price) })}
               onClick={(event) =>
                 addToCart(
-                  { productId: product.id, selections: defaultSelections(product) },
+                  { productId: product.id },
                   { source: event.currentTarget.querySelector("span"), silent: true },
                 )
               }
