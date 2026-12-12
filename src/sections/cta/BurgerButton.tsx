@@ -1,20 +1,26 @@
 "use client";
 /** Botão em forma de hambúrguer: as camadas se prensam e só então levam ao pedido. */
-import { useRouter } from "next/navigation";
 import { useRef, type MouseEvent } from "react";
+import { TransitionLink } from "@/components/ui/TransitionLink";
 import { gsap } from "@/lib/gsap";
 import { ease, isReducedMotion } from "@/lib/motion";
 import styles from "./cta.module.css";
 
 export function BurgerButton({ href, label }: { href: string; label: string }) {
-  const router = useRouter();
   const art = useRef<SVGSVGElement>(null);
   const busy = useRef(false);
+  /* depois de prensar, o próprio link é clicado de novo para a transição dele valer */
+  const passThrough = useRef(false);
 
   const press = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (passThrough.current) {
+      passThrough.current = false;
+      return;
+    }
     // cmd/ctrl-clique e movimento reduzido: navegação normal
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || isReducedMotion()) return;
     event.preventDefault();
+    const link = event.currentTarget;
     if (busy.current || !art.current) return;
     busy.current = true;
     const layers = art.current.querySelectorAll("[data-layer]");
@@ -22,7 +28,8 @@ export function BurgerButton({ href, label }: { href: string; label: string }) {
       .timeline({
         onComplete: () => {
           busy.current = false;
-          router.push(href);
+          passThrough.current = true;
+          link.click();
           gsap.set([art.current, ...layers], { clearProps: "all" });
         },
       })
@@ -32,47 +39,39 @@ export function BurgerButton({ href, label }: { href: string; label: string }) {
   };
 
   return (
-    <a href={href} className={styles.burger} onClick={press} aria-label={label} data-cursor={label}>
+    <TransitionLink href={href} className={styles.burger} onClick={press} aria-label={label} data-cursor={label}>
+      {/* traço chapado: cores da marca e contorno, sem brilho nem sombra */}
       <svg ref={art} viewBox="0 0 360 290" aria-hidden="true">
         {/* camadas de baixo para cima; data-layer na ordem em que descem ao prensar */}
         <g data-layer="pao-de-baixo" className={styles.l5}>
-          <path d="M40 232h280c5 0 8 3 7 8-5 27-31 42-61 42H94c-30 0-56-15-61-42-1-5 2-8 7-8Z" fill="#c9782b" />
-          <path d="M40 232h280c5 0 8 3 7 8l-1 5H34l-1-5c-1-5 2-8 7-8Z" fill="#f3cf8c" />
+          <path d="M38 242h284v4c0 20-16 34-38 34H76c-22 0-38-14-38-34Z" fill="var(--c-papel)" />
         </g>
         <g data-layer="carne" className={styles.l4}>
-          <path
-            d="M30 196c10-12 24-4 40-10s34 2 52-4 36 4 56-1 38 6 58 0 36 2 52 2 34 4 44 15c6 8 3 18-7 20-9 2-11 12-28 12-16 0-18 7-38 6s-30 4-52 1-36 5-58 1-38 4-58 0-34 2-46-6c-12-4-21-5-23-15-3-8 2-15 8-21Z"
-            fill="#4a1f0e"
-          />
-          <path d="M46 196c40-8 90-6 134-8s98 0 132 8" fill="none" stroke="#8a3d17" strokeWidth="6" strokeLinecap="round" />
+          <rect x="24" y="186" width="312" height="52" rx="26" fill="var(--c-carvao)" />
         </g>
         <g data-layer="queijo" className={styles.l3}>
-          <path
-            d="M46 160h268c10 0 16 7 14 14l-22 14c-9 6-10 30-22 30s-9-22-20-24c-12-2-20 6-38 6h-52c-12 0-12 20-24 20s-8-24-22-24H82c-14 0-12 16-22 16s-6-20-14-26l-14-12c-2-7 4-14 14-14Z"
-            fill="#f6a800"
-          />
-          <path d="M52 168h240" stroke="#ffd45c" strokeWidth="6" strokeLinecap="round" />
+          <path d="M36 168h288v20h-12l-18 28-18-28H84l-18 28-18-28H36Z" fill="var(--c-cheddar)" />
         </g>
         <g data-layer="folha" className={styles.l2}>
+          <rect x="44" y="148" width="272" height="18" rx="9" fill="var(--c-tomate)" />
           <path
-            d="M34 150c2-14 22-20 34-14 8-12 30-12 40-3 12-10 34-9 44 1 13-10 35-10 46 1 13-10 36-9 45 2 14-9 34-6 40 5 16-4 40 3 43 16 2 10-12 15-24 9-10 10-28 8-37 0-12 11-34 10-45 0-12 10-34 10-45 0-13 10-35 10-46 0-12 10-33 9-43-1-12 8-30 8-37-3-9 4-17-4-15-13Z"
-            fill="#7d9a2f"
+            d="M32 134h296v8q-18.5 20-37 0-18.5 20-37 0-18.5 20-37 0-18.5 20-37 0-18.5 20-37 0-18.5 20-37 0-18.5 20-37 0-18.5 20-37 0Z"
+            fill="var(--c-picles)"
           />
         </g>
         <g data-layer="pao-de-cima" className={styles.l1}>
-          <path d="M34 134C34 62 100 18 180 18s146 44 146 116c0 8-6 14-14 14H48c-8 0-14-6-14-14Z" fill="#d9892f" />
-          <path d="M62 96c16-34 52-56 96-60" fill="none" stroke="#f0ac52" strokeWidth="11" strokeLinecap="round" />
+          <path d="M34 132C34 62 98 20 180 20s146 42 146 112Z" fill="var(--c-papel)" />
           {[
-            [112, 62, -24], [158, 46, 8], [206, 56, 30], [250, 78, -12], [134, 92, 16],
-            [186, 82, -32], [228, 106, 12], [92, 108, 36], [278, 114, 28], [166, 116, -6],
+            [116, 68, -28], [164, 50, 10], [214, 62, 32], [256, 90, 48],
+            [100, 100, -44], [150, 90, 20], [198, 98, -16], [240, 112, 8],
           ].map(([x, y, r]) => (
-            <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="7" ry="3.6" fill="#f9e6bd" transform={`rotate(${r} ${x} ${y})`} />
+            <path key={`${x}-${y}`} d="M-7 0h14" transform={`translate(${x} ${y}) rotate(${r})`} />
           ))}
         </g>
       </svg>
       <span className={styles.burgerLabel} aria-hidden="true">
         {label}
       </span>
-    </a>
+    </TransitionLink>
   );
 }
