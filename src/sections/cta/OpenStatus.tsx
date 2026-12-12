@@ -30,7 +30,7 @@ export function OpenStatus() {
     detail = state.open
       ? fill(t.closesAt, { time: state.time })
       : state.time
-        ? fill(t.opensAt, { day: state.inDays === 0 ? "" : day, time: state.time }).replace(/\s+/g, " ")
+        ? fill(t.opensAt, { day, time: state.time })
         : "";
   }
 

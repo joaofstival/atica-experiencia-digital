@@ -1,7 +1,7 @@
 .root {
   display: grid;
   align-content: center;
-  gap: var(--space-2xl);
+  gap: var(--space-xl);
   min-height: 100svh;
   padding: calc(var(--header-h) + var(--space-l)) var(--gutter) var(--space-2xl);
 }
@@ -15,7 +15,7 @@
 
 .title {
   --wdth: 105;
-  font-size: var(--step-7);
+  font-size: min(var(--step-7), 17svh);
   font-weight: 900;
 }
 
@@ -23,12 +23,20 @@
   font-size: var(--step-2);
 }
 
+@media (min-width: 1024px) {
+  .title {
+    --wdth: 112;
+    font-size: min(10.5vw, 17svh);
+    white-space: nowrap;
+  }
+}
+
 /* ---------- botão-hambúrguer ---------- */
 
 .burger {
   position: relative;
   display: block;
-  width: min(78vw, 25rem);
+  width: min(78vw, 25rem, 46svh);
   margin-top: var(--space-s);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;

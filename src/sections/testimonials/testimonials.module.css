@@ -4,6 +4,8 @@
 
 .stage {
   display: grid;
+  /* o trilho é max-content: sem isto ele alargaria a coluna e o título */
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   gap: var(--space-l);
   padding: var(--space-2xl) 0;

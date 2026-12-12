@@ -15,7 +15,6 @@ import fotoMassa from "@/assets/media/pizza/massa.jpg";
 export const borda: ImageAsset = {
   src: fotoBorda,
   alt: "Close da borda de uma pizza, estufada e com manchas tostadas",
-  focal: { x: 0.35, y: 0.55 },
   credit: {
     author: "tommao wang",
     source: "Unsplash",

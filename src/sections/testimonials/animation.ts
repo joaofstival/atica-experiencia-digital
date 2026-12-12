@@ -46,10 +46,10 @@ export function railMotion(root: HTMLElement, { isDesktop, reduce }: MotionCondi
     lastX = x;
     velocity += (vx - velocity) * 0.2;
     // o papel fica para trás em relação ao trilho
-    const target = gsap.utils.clamp(-13, 13, -velocity / 110);
+    const target = gsap.utils.clamp(-8, 8, -velocity / 160);
     for (const body of bodies) {
-      body.speed += ((target - body.angle) * body.stiffness - body.speed * 2.6) * dt;
-      body.angle += body.speed * dt;
+      body.speed += ((target - body.angle) * body.stiffness - body.speed * 4) * dt;
+      body.angle = gsap.utils.clamp(-11, 11, body.angle + body.speed * dt);
       body.set(body.angle);
     }
   };

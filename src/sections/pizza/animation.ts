@@ -54,8 +54,6 @@ export function pizzaTimeline(
   gsap.set(q('[data-act="slice"]'), { clipPath: `circle(0% at ${from})` });
   gsap.set(q('[data-act="deck"]'), { clipPath: "inset(0% 0% 0% 100%)" });
   gsap.set(q('[data-act="textures"]'), { clipPath: "circle(0% at 50% 100%)" });
-  gsap.set(records.slice(1), { "--sweep": "0deg" });
-  gsap.set(cards.slice(1), { clipPath: "inset(100% 0% 0% 0%)" });
 
   /* antes do pin: o brilho do forno cresce enquanto a seção entra */
   gsap.fromTo(
@@ -115,9 +113,14 @@ export function pizzaTimeline(
     tl.to(arm, { rotation: -26, duration: 1.5, ease: "power1.out" }, at)
       .to(q("[data-platter]"), { rotation: i * 360, duration: 5, ease: "power2.inOut" }, at)
       .to(q("[data-spin]"), { rotation: i * 360, duration: 5, ease: "power2.inOut" }, at)
-      .to(records[i], { "--sweep": "360deg", duration: 4.4, ease: "power1.inOut" }, at + 0.4)
-      .to(cards[i - 1], { clipPath: "inset(0% 0% 100% 0%)", duration: 1.8, ease: "power2.in" }, at + 0.6)
-      .to(cards[i], { clipPath: "inset(0% 0% 0% 0%)", duration: 2.2, ease: ease.out }, at + 2.4)
+      .fromTo(records[i], { "--sweep": "0deg" }, { "--sweep": "360deg", duration: 4.4, ease: "power1.inOut" }, at + 0.4)
+      .fromTo(
+        cards[i - 1],
+        { clipPath: "inset(0% 0% 0% 0%)" },
+        { clipPath: "inset(0% 0% 100% 0%)", duration: 1.8, ease: "power2.in", immediateRender: false },
+        at + 0.6,
+      )
+      .fromTo(cards[i], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 2.2, ease: ease.out }, at + 2.4)
       .to(arm, { rotation: 0, duration: 1.6, ease: ease.smash }, at + 4.4);
   }
 

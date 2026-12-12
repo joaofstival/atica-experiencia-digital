@@ -168,7 +168,8 @@
 
 .mouth {
   position: relative;
-  width: min(100%, 24rem);
+  /* medida própria: o filho é absoluto, então % colapsaria para zero */
+  width: min(24rem, 100vw - var(--gutter) * 2);
   aspect-ratio: 9 / 14;
   overflow: hidden;
   border: 10px solid var(--c-lenha);
@@ -504,6 +505,11 @@
   mask-image: conic-gradient(#000 var(--sweep), transparent 0);
 }
 
+/* a máscara do giro recorta a sombra num quadrado; o prato já tem a dele */
+.root[data-animated] .spin img {
+  filter: none;
+}
+
 .root[data-animated] .arm {
   position: absolute;
   top: calc(var(--header-h) + 3svh);
@@ -623,8 +629,7 @@
   }
 
   .root[data-animated] .big {
-    font-size: var(--step-7);
-    max-width: 6ch;
+    font-size: min(9.5vw, 17svh);
   }
 
   .root[data-animated] .deckTitle {
@@ -687,5 +692,26 @@
   .root[data-animated] .texturesTitle {
     max-width: 22ch;
     font-size: var(--step-4);
+  }
+}
+
+/* celular: disco menor para não encostar na ficha; botões acima do selo de demonstração */
+@media (max-width: 767.98px) {
+  .root[data-animated] .platter {
+    left: calc(50% - min(44vw, 16svh));
+    width: min(88vw, 32svh);
+  }
+
+  .root[data-animated] .record {
+    left: calc(50% - min(38vw, 14svh));
+    width: min(76vw, 28svh);
+  }
+
+  .root[data-animated] .card {
+    bottom: 6.2rem;
+  }
+
+  .root[data-animated] .dots {
+    bottom: 3.4rem;
   }
 }
