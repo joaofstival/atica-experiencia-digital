@@ -90,6 +90,12 @@
 }
 
 /* fumaça */
+/* o topo do palco é esfumado: os tufos não podem terminar numa linha reta */
+.seam[data-seam="fumaca"] .stage {
+  -webkit-mask-image: linear-gradient(transparent, #000 28%);
+  mask-image: linear-gradient(transparent, #000 28%);
+}
+
 .puff {
   position: absolute;
   border-radius: 50%;
