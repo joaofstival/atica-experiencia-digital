@@ -1,5 +1,5 @@
 "use client";
-/** Ingredientes (S2): voo em arco, galeria horizontal por capítulo e corte de faca para o Preparo. */
+/** Ingredientes (S2): um palco fixo com voo em arco, galeria horizontal por capítulo e corte de faca. */
 import clsx from "clsx";
 import { useRef } from "react";
 import type { CSSProperties } from "react";
@@ -54,86 +54,89 @@ export function IngredientsSection({ meta }: SectionProps) {
   return (
     <div ref={root} className={styles.root} data-chapter-mark={meta.chapter}>
       <MaskDefs />
-
-      <div className={styles.flight} data-flight>
-        <h2 className={clsx("t-display", styles.title)} data-title>
-          {ingredients.title}
-        </h2>
-        <svg className={styles.swooshes} viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          {SWOOSHES.map((s) => (
-            <path key={s.d} d={s.d} style={{ stroke: s.color }} data-swoosh />
-          ))}
-        </svg>
-        <div className={styles.hero}>
-          <div data-hero>
-            <Media asset={ingredients.hero} sizes="(min-width: 1024px) 46vw, 90vw" className={styles.heroImg} />
-          </div>
-        </div>
-        {flyers.map((f) => (
-          <div
-            key={f.id}
-            className={styles.flyer}
-            data-flyer
-            data-spin={f.spin}
-            data-bend={f.bend}
-            style={
-              {
-                "--x": `${f.desktop.x}%`,
-                "--y": `${f.desktop.y}%`,
-                "--w": `${f.desktop.w}vw`,
-                "--mx": `${f.mobile.x}%`,
-                "--my": `${f.mobile.y}%`,
-                "--mw": `${f.mobile.w}vw`,
-              } as CSSProperties
-            }
-          >
-            <div data-fly>
-              <Media asset={{ ...f.image, alt: "" }} sizes="(min-width: 1024px) 20vw, 40vw" className={styles.flyerImg} />
+      <div className={styles.stage} data-stage>
+        <div className={styles.flight} data-flight>
+          <h2 className={clsx("t-display", styles.title)} data-title>
+            {ingredients.title}
+          </h2>
+          <svg className={styles.swooshes} viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            {SWOOSHES.map((s) => (
+              <path key={s.d} d={s.d} style={{ stroke: s.color }} data-swoosh />
+            ))}
+          </svg>
+          <div className={styles.hero}>
+            <div data-hero>
+              <Media asset={ingredients.hero} sizes="(min-width: 1024px) 46vw, 90vw" className={styles.heroImg} />
             </div>
           </div>
-        ))}
-        <p className={clsx("t-serif", styles.intro)} data-intro>
-          {ingredients.intro}
-        </p>
-      </div>
-
-      <div className={styles.gallery} data-gallery>
-        <div className={styles.track} data-track>
-          {chapters.map((chapter, i) => (
-            <article key={chapter.id} className={clsx(styles.panel, styles[chapter.mask])} data-panel>
-              <Shape chapter={chapter} kind="main" />
-              <Shape chapter={chapter} kind="side" />
-              <div className={styles.text}>
-                <p className={clsx("t-mono", styles.index)}>
-                  {pad(i + 1)} / {pad(chapters.length)}
-                </p>
-                <h3 className={clsx("t-display", styles.name)} data-name>
-                  {chapter.title}
-                </h3>
-                <p className={clsx("t-serif", styles.body)}>{chapter.text}</p>
+          {flyers.map((f) => (
+            <div
+              key={f.id}
+              className={styles.flyer}
+              data-flyer
+              data-spin={f.spin}
+              data-bend={f.bend}
+              style={
+                {
+                  "--x": `${f.desktop.x}%`,
+                  "--y": `${f.desktop.y}%`,
+                  "--w": `${f.desktop.w}vw`,
+                  "--mx": `${f.mobile.x}%`,
+                  "--my": `${f.mobile.y}%`,
+                  "--mw": `${f.mobile.w}vw`,
+                } as CSSProperties
+              }
+            >
+              <div data-fly>
+                <Media asset={{ ...f.image, alt: "" }} sizes="(min-width: 1024px) 20vw, 40vw" className={styles.flyerImg} />
               </div>
-            </article>
+            </div>
           ))}
+          <p className={clsx("t-serif", styles.intro)} data-intro>
+            {ingredients.intro}
+          </p>
         </div>
-        <p className={clsx("t-mono", styles.disclaimer)}>{ingredients.disclaimer}</p>
-      </div>
 
-      <div className={styles.slice} data-slice>
-        <div className={styles.reveal}>
-          <h3 className={clsx("t-display", styles.cutTitle)} data-cut-title>
-            {cut.title}
-          </h3>
-          <p className={clsx("t-serif", styles.cutText)}>{cut.text}</p>
-        </div>
-        {(["upper", "lower"] as const).map((half) => (
-          <div key={half} className={clsx(styles.half, styles[half])} data-half={half} aria-hidden="true">
-            <Media asset={cut.image} sizes="100vw" fill />
-            <span className={clsx("t-display", styles.cutLabel)}>{cut.label}</span>
+        <div className={styles.gallery} data-gallery>
+          <div className={styles.track} data-track>
+            {chapters.map((chapter, i) => (
+              <article key={chapter.id} className={clsx(styles.panel, styles[chapter.mask])} data-panel>
+                <div className={styles.figure}>
+                  <Shape chapter={chapter} kind="main" />
+                  <Shape chapter={chapter} kind="side" />
+                </div>
+                <div className={styles.text}>
+                  <p className={clsx("t-mono", styles.index)}>
+                    {pad(i + 1)} / {pad(chapters.length)}
+                  </p>
+                  <h3 className={clsx("t-display", styles.name)} data-name>
+                    {chapter.title}
+                  </h3>
+                  <p className={clsx("t-serif", styles.body)}>{chapter.text}</p>
+                </div>
+              </article>
+            ))}
           </div>
-        ))}
-        <svg className={styles.blade} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M-2 62.9 L102 37.1" data-blade />
-        </svg>
+          <p className={clsx("t-mono", styles.disclaimer)}>{ingredients.disclaimer}</p>
+        </div>
+
+        <div className={styles.slice} data-slice>
+          <div className={styles.reveal}>
+            <h3 className={clsx("t-display", styles.cutTitle)} data-cut-title>
+              {cut.title}
+            </h3>
+            <p className={clsx("t-serif", styles.cutText)}>{cut.text}</p>
+          </div>
+          {(["upper", "lower"] as const).map((half) => (
+            <div key={half} className={clsx(styles.half, styles[half])} data-half={half} aria-hidden="true">
+              <Media asset={cut.image} sizes="100vw" fill />
+              <span className={clsx("t-display", styles.cutLabel)}>{cut.label}</span>
+            </div>
+          ))}
+          <svg className={styles.blade} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M-2 62.9 L102 37.1" data-blade />
+          </svg>
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,10 @@
 import { gsap } from "@/lib/gsap";
 import { ease, type MotionConditions } from "@/lib/motion";
 
+/**
+ * Um palco fixo com três atos numa timeline só (1 unidade = 1/200 do trecho no desktop):
+ * voo em arco → galeria horizontal → corte de faca.
+ */
 export function ingredientsTimeline(root: HTMLElement, { isDesktop, reduce }: MotionConditions) {
   if (reduce) {
     root.dataset.static = "true";
@@ -11,23 +15,67 @@ export function ingredientsTimeline(root: HTMLElement, { isDesktop, reduce }: Mo
 
   const q = gsap.utils.selector(root);
   const one = (s: string) => q(s)[0] as HTMLElement;
-
-  /* 1. voo em arco: os ingredientes saem da foto, que cresce */
+  const stage = one("[data-stage]");
   const flight = one("[data-flight]");
-  const hero = one("[data-hero]");
+  const gallery = one("[data-gallery]");
+  const track = one("[data-track]");
+  const slice = one("[data-slice]");
+
+  // imagens dos atos ainda fora da tela: baixar antes de entrarem
+  const io = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      stage.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
+      io.disconnect();
+    },
+    { rootMargin: "150% 0px" },
+  );
+  io.observe(stage);
+
+  /* efeitos por capítulo, conforme a posição de cada um na tela */
+  const panels = (q("[data-panel]") as HTMLElement[]).map((panel) => ({
+    panel,
+    zoom: panel.querySelectorAll("[data-zoom]"),
+    side: panel.querySelector('[data-shape="side"]'),
+    name: panel.querySelector<HTMLElement>("[data-name]")!,
+    outline: panel.querySelectorAll("[data-outline]"),
+  }));
+  const unit = gsap.utils.clamp(-1, 1);
+  const parallax = () => {
+    const width = gallery.clientWidth;
+    const x = Number(gsap.getProperty(track, "x"));
+    for (const p of panels) {
+      // -1 (saindo pela esquerda) … 0 (no centro) … 1 (entrando pela direita)
+      const d = unit((p.panel.offsetLeft + x + p.panel.offsetWidth / 2 - width / 2) / (width * 0.6));
+      gsap.set(p.zoom, { scale: 1.06 + Math.abs(d) * 0.34, xPercent: d * 7 });
+      if (p.side) gsap.set(p.side, { xPercent: d * 45, rotation: d * 14 });
+      p.name.style.setProperty("--wdth", String(Math.round(62 + Math.abs(d) * 38)));
+      gsap.set(p.outline, { drawSVG: `${Math.round(Math.min(1, (1 - d) * 1.4) * 100)}%` });
+    }
+  };
+
+  const distance = () => Math.max(0, track.scrollWidth - gallery.clientWidth);
+  const slide = isDesktop ? 90 : 115;
+  const gate = 65;
+  const cutAt = gate + slide - 4;
+
   const tl = gsap.timeline({
+    defaults: { ease: "none" },
     scrollTrigger: {
-      trigger: flight,
+      trigger: stage,
       start: "top top",
-      end: isDesktop ? "+=130%" : "+=90%",
-      scrub: 0.6,
+      end: isDesktop ? "+=200%" : "+=100%",
+      scrub: 0.5,
       pin: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,
+      onRefresh: parallax,
     },
   });
-  tl.fromTo(hero, { scale: 0.7, rotation: -4 }, { scale: 1.04, rotation: 2, duration: 1, ease: "power1.out" }, 0);
-  tl.fromTo(one("[data-title]"), { "--wdth": 50 }, { "--wdth": isDesktop ? 112 : 90, duration: 1, ease: "none" }, 0);
+
+  /* 1. voo em arco: os ingredientes saem da foto, que cresce */
+  tl.fromTo(one("[data-hero]"), { scale: 0.7, rotation: -4 }, { scale: 1.04, rotation: 2, duration: 55, ease: "power1.out" }, 0);
+  tl.fromTo(one("[data-title]"), { "--wdth": 50 }, { "--wdth": isDesktop ? 112 : 90, duration: 55 }, 0);
 
   // o bloco de fora posiciona (CSS); o de dentro voa (GSAP)
   (q("[data-flyer]") as HTMLElement[]).forEach((flyer, i) => {
@@ -35,7 +83,7 @@ export function ingredientsTimeline(root: HTMLElement, { isDesktop, reduce }: Mo
     const bend = Number(flyer.dataset.bend);
     const x = () => flight.clientWidth / 2 - flyer.offsetLeft;
     const y = () => flight.clientHeight / 2 - flyer.offsetTop;
-    const at = 0.04 + i * 0.05;
+    const at = 1 + i * 3;
     // curva: sai do lanche, abre para o lado e pousa no lugar
     tl.fromTo(
       piece,
@@ -43,7 +91,7 @@ export function ingredientsTimeline(root: HTMLElement, { isDesktop, reduce }: Mo
       {
         scale: 1,
         rotation: 0,
-        duration: 0.75,
+        duration: 34,
         ease: "power2.out",
         motionPath: {
           path: [
@@ -56,66 +104,27 @@ export function ingredientsTimeline(root: HTMLElement, { isDesktop, reduce }: Mo
       },
       at,
     );
-    tl.fromTo(piece, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12 }, at);
-    // continuam flutuando até a tela soltar
-    tl.to(piece, { yPercent: bend * -9, rotation: bend * 8, duration: 0.3, ease: "none" }, 0.8 + i * 0.02);
+    tl.fromTo(piece, { autoAlpha: 0 }, { autoAlpha: 1, duration: 6 }, at);
+    // continuam flutuando até a galeria chegar
+    tl.to(piece, { yPercent: bend * -9, rotation: bend * 8, duration: 24 }, 46);
   });
 
-  tl.fromTo(q("[data-swoosh]"), { drawSVG: "0% 0%" }, { drawSVG: "0% 100%", duration: 0.7, stagger: 0.12, ease: ease.gota }, 0.1);
-  tl.fromTo(one("[data-intro]"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.3 }, 0.55);
-  tl.to({}, { duration: 0.15 });
+  tl.fromTo(q("[data-swoosh]"), { drawSVG: "0% 0%" }, { drawSVG: "0% 100%", duration: 32, stagger: 5, ease: ease.gota }, 3);
+  tl.fromTo(one("[data-intro]"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 14 }, 26);
 
-  /* 2. galeria horizontal fixa */
-  const gallery = one("[data-gallery]");
-  const track = one("[data-track]");
-  const distance = () => Math.max(0, track.scrollWidth - gallery.clientWidth);
-  const slide = gsap.to(track, {
-    x: () => -distance(),
-    ease: "none",
-    scrollTrigger: {
-      trigger: gallery,
-      start: "top top",
-      end: () => `+=${distance() * (isDesktop ? 0.85 : 0.9)}`,
-      scrub: 0.6,
-      pin: true,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-    },
-  });
+  /* 2. a galeria entra pela direita e corre o que sobra da trilha */
+  tl.fromTo(gallery, { xPercent: 100 }, { xPercent: 0, duration: 18, ease: "power2.inOut" }, gate - 14);
+  tl.to(flight, { xPercent: -28, duration: 18, ease: "power2.inOut" }, gate - 14);
+  tl.fromTo(track, { x: 0 }, { x: () => -distance(), duration: slide, onUpdate: parallax }, gate);
 
-  (q("[data-panel]") as HTMLElement[]).forEach((panel) => {
-    const inView = { trigger: panel, containerAnimation: slide, start: "left right", end: "right left", scrub: true };
-    gsap.fromTo(panel.querySelectorAll("[data-zoom]"), { scale: 1.45, xPercent: 7 }, { scale: 1.05, xPercent: -3, ease: "none", scrollTrigger: inView });
-    gsap.fromTo(
-      panel.querySelector('[data-shape="side"]'),
-      { xPercent: 70, rotation: 16 },
-      { xPercent: -30, rotation: -8, ease: "none", scrollTrigger: inView },
-    );
-    gsap.fromTo(panel.querySelector("[data-name]"), { "--wdth": 100 }, { "--wdth": 62, ease: "none", scrollTrigger: inView });
-    gsap.fromTo(
-      panel.querySelectorAll("[data-outline]"),
-      { drawSVG: "0%" },
-      { drawSVG: "100%", ease: "none", scrollTrigger: { ...inView, end: "center center" } },
-    );
-  });
+  /* 3. corte de faca: sobe, risca, separa e revela o que vem */
+  tl.fromTo(slice, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 13, ease: "power2.inOut" }, cutAt);
+  tl.fromTo(one("[data-blade]"), { drawSVG: "0% 0%" }, { drawSVG: "0% 100%", duration: 8, ease: "power3.in" }, cutAt + 13);
+  tl.to(one("[data-blade]"), { drawSVG: "100% 100%", duration: 5 }, cutAt + 22);
+  tl.to(one('[data-half="upper"]'), { yPercent: -64, xPercent: -5, rotation: -3, duration: 18, ease: "power2.in" }, cutAt + 23);
+  tl.to(one('[data-half="lower"]'), { yPercent: 66, xPercent: 5, rotation: 2, duration: 18, ease: "power2.in" }, cutAt + 23);
+  tl.fromTo(one("[data-cut-title]"), { "--wdth": 150, scale: 1.12 }, { "--wdth": 70, scale: 1, duration: 20, ease: ease.smash }, cutAt + 25);
+  tl.to({}, { duration: 4 }, cutAt + 45);
 
-  /* 3. corte de faca: risca, separa e revela o que vem */
-  const slice = one("[data-slice]");
-  gsap
-    .timeline({
-      scrollTrigger: {
-        trigger: slice,
-        start: "top top",
-        end: isDesktop ? "+=90%" : "+=70%",
-        scrub: 0.4,
-        pin: true,
-        anticipatePin: 1,
-      },
-    })
-    .fromTo(one("[data-blade]"), { drawSVG: "0% 0%" }, { drawSVG: "0% 100%", duration: 0.25, ease: "power3.in" }, 0.08)
-    .to(one("[data-blade]"), { drawSVG: "100% 100%", duration: 0.15 }, 0.36)
-    .to(one('[data-half="upper"]'), { yPercent: -64, xPercent: -5, rotation: -3, duration: 0.55, ease: "power2.in" }, 0.4)
-    .to(one('[data-half="lower"]'), { yPercent: 66, xPercent: 5, rotation: 2, duration: 0.55, ease: "power2.in" }, 0.4)
-    .fromTo(one("[data-cut-title]"), { "--wdth": 150, scale: 1.12 }, { "--wdth": 70, scale: 1, duration: 0.55, ease: ease.smash }, 0.45)
-    .to({}, { duration: 0.1 });
+  return () => io.disconnect();
 }
