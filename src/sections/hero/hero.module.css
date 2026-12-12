@@ -1,10 +1,309 @@
-.photo {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.55;
+.root {
+  position: relative;
 }
 
-.photo img {
+.stage {
+  /* caixa da foto (2400×1708), igual para a base e o recorte */
+  --w: min(100vw, 134svh);
+  --bottom: -4svh;
+  --delay: 0s;
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* espera a intro; mantido em "done" para a animação não saltar */
+:global(html:is([data-intro="play"], [data-intro="done"])) .stage {
+  --delay: 0.95s;
+}
+
+.camera {
+  position: absolute;
+  inset: 0;
+  animation: arrive 1.2s var(--delay) var(--ease-out) both;
+}
+
+.frame {
+  position: absolute;
+  bottom: var(--bottom);
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  aspect-ratio: 2400 / 1708;
+  pointer-events: none;
+}
+
+.plate,
+.base,
+.cutout {
+  position: absolute;
+  inset: 0;
+}
+
+/* a respiração da câmera: base e recorte juntos, no mesmo compasso */
+.base,
+.cutout {
+  transform-origin: 50% 80%;
+  animation: breathe 7s ease-in-out infinite alternate;
+}
+
+/* fundo azulado da foto puxado para o carvão, dissolvendo nas bordas */
+.base {
+  mask-image: radial-gradient(ellipse 52% 56% at 50% 56%, #000 45%, transparent 98%);
+}
+
+.base img {
+  filter: sepia(0.75) saturate(0.85) brightness(0.48);
+}
+
+.title {
+  position: absolute;
+  inset: calc(var(--header-h) + 3svh) 0 auto;
+  display: flex;
+  justify-content: center;
+  line-height: 1;
+  color: var(--c-papel);
+  --logo-drop: var(--c-cheddar);
+  pointer-events: none;
+}
+
+/* cópia do título sobre o recorte: letras invisíveis, gota visível */
+.dripping {
+  color: transparent;
+  --logo-drop: var(--c-brasa);
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.45));
+}
+
+.wordmark {
+  --wdth: 150;
+  font-size: min(18.9vw, 38svh);
+  line-height: 0.86;
+  transform-origin: 50% 0;
+  animation: press 0.95s var(--delay) var(--ease-smash) both;
+}
+
+.floating {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.slot {
+  position: absolute;
+  filter: drop-shadow(0 24px 30px rgb(0 0 0 / 0.5));
+}
+
+.slot img {
+  width: 100%;
+  height: auto;
+}
+
+.slot[data-slot="0"] {
+  top: 47%;
+  left: 5%;
+  width: 14vw;
+  rotate: -18deg;
+}
+.slot[data-slot="1"] {
+  top: 30%;
+  right: 9%;
+  width: 9vw;
+  rotate: 24deg;
+  filter: blur(2px) brightness(0.8);
+}
+.slot[data-slot="2"] {
+  top: 62%;
+  left: 17%;
+  width: 14vw;
+  rotate: 12deg;
+  filter: blur(3px) brightness(0.85);
+}
+.slot[data-slot="3"] {
+  top: 54%;
+  right: 6%;
+  width: 14vw;
+  rotate: -10deg;
+}
+.slot[data-slot="4"] {
+  top: 20%;
+  left: 8%;
+  width: 9vw;
+  rotate: -30deg;
+  filter: blur(1.5px) brightness(0.8);
+}
+
+.copy {
+  position: absolute;
+  inset: auto var(--gutter) calc(var(--space-l) + 1.5rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  pointer-events: none;
+}
+
+.say,
+.order {
+  pointer-events: auto;
+  text-shadow: 0 1px 14px var(--c-carvao);
+}
+
+.say {
+  max-width: 15rem;
+}
+
+.tagline {
+  margin-top: 0.75rem;
+  font-size: var(--step-2);
+  line-height: 1.1;
+}
+
+.order {
+  display: grid;
+  justify-items: end;
+  gap: 0.75rem;
+}
+
+.order button {
+  text-shadow: none;
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.crust {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: circle(0% at 50% 50%);
+  pointer-events: none;
+}
+
+.crustImage {
+  position: absolute;
+  inset: 0;
+}
+
+.crust img {
   object-fit: cover;
+}
+
+/* mesmo véu do começo do manifesto, para as duas metades se encontrarem */
+.crust::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(20 16 13 / 0.45);
+}
+
+@keyframes arrive {
+  from {
+    transform: scale(1.16);
+    filter: blur(16px);
+  }
+  to {
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes breathe {
+  to {
+    transform: scale(1.028);
+  }
+}
+
+@keyframes press {
+  from {
+    font-variation-settings: "wdth" 50;
+    transform: scaleY(1.45);
+  }
+  to {
+    font-variation-settings: "wdth" var(--wdth);
+    transform: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .stage {
+    --w: 156vw;
+    --bottom: 19svh;
+  }
+  .title {
+    top: 26svh;
+  }
+  .wordmark {
+    --wdth: 72;
+    font-size: 33vw;
+  }
+  .copy {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    bottom: calc(var(--space-l) + 1rem);
+    text-align: center;
+  }
+  .say {
+    max-width: 22rem;
+  }
+  .tagline {
+    margin-top: 0.4rem;
+    font-size: var(--step-1);
+  }
+  .order {
+    justify-items: center;
+  }
+  .hint {
+    display: none;
+  }
+  .slot[data-slot="0"] {
+    top: 60%;
+    left: -5%;
+    width: 27vw;
+  }
+  .slot[data-slot="1"] {
+    top: 17%;
+    right: 3%;
+    width: 17vw;
+  }
+  .slot[data-slot="2"] {
+    top: 62%;
+    left: auto;
+    right: -8%;
+    width: 34vw;
+  }
+  .slot[data-slot="3"] {
+    top: 19%;
+    right: auto;
+    left: -6%;
+    width: 24vw;
+  }
+  .slot[data-slot="4"] {
+    top: 10%;
+    left: 42%;
+    width: 17vw;
+  }
+}
+
+/* movimento reduzido: composição final parada */
+@media (prefers-reduced-motion: reduce) {
+  .camera,
+  .base,
+  .cutout,
+  .wordmark {
+    animation: none;
+  }
+  .crust {
+    display: none;
+  }
+}
+
+:global(html[data-motion="reduce"]) :is(.camera, .base, .cutout, .wordmark) {
+  animation: none;
+}
+
+:global(html[data-motion="reduce"]) .crust {
+  display: none;
 }
