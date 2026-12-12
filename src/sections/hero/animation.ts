@@ -30,7 +30,7 @@ export function heroMotion(
     scrollTrigger: {
       trigger: root,
       start: "top top",
-      end: isDesktop ? "+=150%" : "+=100%",
+      end: isDesktop ? "+=150%" : "+=50%",
       pin: stage,
       scrub: 0.5,
       anticipatePin: 1,
@@ -70,8 +70,8 @@ export function heroMotion(
     },
     0.52,
   );
-  tl.to(q("[data-crust]"), { clipPath: "circle(75% at 50% 50%)", duration: 0.2, ease: "power1.in" }, 0.76);
-  tl.fromTo(q("[data-crust-image]"), { scale: 1.7 }, { scale: 1, duration: 0.24, ease: "power2.out" }, 0.76);
+  tl.to(q("[data-crust]"), { clipPath: "circle(75% at 50% 50%)", duration: 0.18, ease: "power1.in" }, 0.72);
+  tl.fromTo(q("[data-crust-image]"), { scale: 1.7 }, { scale: 1, duration: 0.24, ease: "power2.out" }, 0.72);
 
   if (!canHover) return;
 

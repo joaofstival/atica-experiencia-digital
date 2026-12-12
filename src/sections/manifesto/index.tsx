@@ -2,8 +2,8 @@
 /**
  * A Casa — dono: S1.
  *
- * Começa na mesma crosta em que o hero terminou (espelhada, para a emenda sumir) e segue
- * como uma página editorial: as palavras acendem como brasa na leitura, fotos em tamanhos
+ * Sobe por cima da macro de crosta em que o hero terminou e segue como uma página
+ * editorial: as palavras acendem como brasa na leitura, fotos em tamanhos
  * diferentes andam em compassos diferentes e os números contam.
  */
 import clsx from "clsx";
@@ -11,7 +11,6 @@ import { useRef } from "react";
 import type { SectionProps } from "@/components/layout/SectionShell";
 import { Media } from "@/components/media/Media";
 import { Counter } from "@/components/ui/Counter";
-import { hero } from "@/content/sections/hero";
 import { manifesto, type ManifestoLine } from "@/content/sections/manifesto";
 import { useSectionMotion } from "@/lib/motion";
 import { manifestoMotion } from "./animation";
@@ -58,12 +57,6 @@ export function ManifestoSection({ meta }: SectionProps) {
 
   return (
     <div ref={root} className={styles.root}>
-      <div className={styles.crust} aria-hidden="true">
-        <div className={styles.crustImage}>
-          <Media asset={{ ...hero.crust, alt: "" }} sizes="100vw" fill />
-        </div>
-      </div>
-
       <div className={styles.page}>
         <h2 className={clsx("t-mono", styles.kicker)}>
           {meta.chapter} · {manifesto.kicker}

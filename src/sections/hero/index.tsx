@@ -27,7 +27,7 @@ export function HeroSection() {
   useSectionMotion(root, (conditions) => heroMotion(root.current!, conditions, hero.dive));
 
   return (
-    <div ref={root} className={styles.root}>
+    <div ref={root} className={styles.root} data-rail="collapse">
       <div className={styles.stage} data-stage>
         <div className={styles.camera}>
           <div className={styles.frame} data-frame>

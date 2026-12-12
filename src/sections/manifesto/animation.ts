@@ -18,7 +18,7 @@ export function manifestoMotion(root: HTMLElement, { isDesktop, reduce }: Motion
       .fromTo(words, { "--cool": 0 }, { "--cool": 1, duration: 0.5, stagger: 0.12 }, 0.35);
   });
 
-  const drift = isDesktop ? [90, 160, 60, 130] : [10, 18, 8, 14];
+  const drift = isDesktop ? [40, 70, 30, 55] : [8, 12, 6, 10];
   q("[data-figure]").forEach((figure, i) => {
     const scrollTrigger = { trigger: figure, start: "top bottom", end: "bottom top", scrub: true };
     gsap.fromTo(

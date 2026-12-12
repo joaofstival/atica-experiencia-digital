@@ -189,12 +189,17 @@
   object-fit: cover;
 }
 
-/* mesmo véu do começo do manifesto, para as duas metades se encontrarem */
+/* escurece até o carvão: é por cima daqui que as primeiras frases de A Casa sobem */
 .crust::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgb(20 16 13 / 0.45);
+  background: linear-gradient(
+    to bottom,
+    rgb(20 16 13 / 0.15),
+    rgb(20 16 13 / 0.55) 60%,
+    var(--c-carvao) 97%
+  );
 }
 
 @keyframes arrive {

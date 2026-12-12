@@ -34,7 +34,7 @@ export function CampaignSection() {
   useSectionMotion(root, (conditions) => campaignMotion(root.current!, conditions));
 
   return (
-    <div ref={root} className={styles.root}>
+    <div ref={root} className={styles.root} data-rail="collapse">
       <div className={styles.stage} data-stage>
         <h2 className="sr-only">
           {campaign.label}: {campaign.word}

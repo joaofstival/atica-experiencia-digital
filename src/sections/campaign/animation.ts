@@ -27,34 +27,56 @@ export function campaignMotion(root: HTMLElement, { isDesktop, reduce, canHover 
     burst.style.clipPath = lace(stage.offsetWidth, stage.offsetHeight, disc.grow);
   };
 
+  // cena presa: 100vh no computador; no celular ela é curta e a montagem começa antes
+  ScrollTrigger.create({
+    trigger: root,
+    start: "top top",
+    end: isDesktop ? "+=100%" : "+=25%",
+    pin: stage,
+    anticipatePin: 1,
+    invalidateOnRefresh: true,
+    onRefresh: press,
+  });
+
+  // as letras incham enquanto a cena chega, sem gastar rolagem parada
+  gsap.fromTo(
+    q("[data-letters]"),
+    { scale: 0.9, transformOrigin: "50% 50%" },
+    {
+      scale: 1.14,
+      ease: "none",
+      scrollTrigger: {
+        trigger: root,
+        start: "top bottom",
+        end: isDesktop ? "top top" : "top 40%",
+        scrub: 0.5,
+      },
+    },
+  );
+
   const tl = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: {
       trigger: root,
-      start: "top top",
-      end: isDesktop ? "+=170%" : "+=110%",
-      pin: stage,
+      start: isDesktop ? "top top" : "top 40%",
+      end: isDesktop ? "+=100%" : "+=65%",
       scrub: 0.5,
-      anticipatePin: 1,
       invalidateOnRefresh: true,
-      onRefresh: press,
     },
   });
 
-  // as letras incham até a foto não caber mais nelas
-  tl.fromTo(q("[data-letters]"), { scale: 0.9, transformOrigin: "50% 50%" }, { scale: 1.14, duration: 0.26 }, 0);
-  tl.to(disc, { grow: 1, duration: 0.24, ease: "power2.in", onUpdate: press }, 0.2);
-  tl.fromTo(q("[data-shade]"), { opacity: 0 }, { opacity: 1, duration: 0.14 }, 0.44);
+  tl.to(disc, { grow: 1, duration: 0.3, ease: "power2.in", onUpdate: press }, 0.02);
+  tl.fromTo(q("[data-shade]"), { opacity: 0 }, { opacity: 1, duration: 0.14 }, 0.32);
   posters.forEach((poster, i) => {
-    const at = 0.46 + i * 0.14;
+    const at = 0.36 + i * 0.18;
     tl.fromTo(
       poster,
       { clipPath: "inset(0% 0% 100% 0%)", y: -60, scale: 1.12, rotate: [-13, 11, -9][i % 3] },
-      { clipPath: "inset(-20% -20% -20% -20%)", y: 0, scale: 1, rotate: [-6, 3, -2][i % 3], duration: 0.14, ease: ease.smash },
+      { clipPath: "inset(-20% -20% -20% -20%)", y: 0, scale: 1, rotate: [-6, 3, -2][i % 3], duration: 0.16, ease: ease.smash },
       at,
     );
   });
-  tl.to({}, { duration: 0.1 }, 0.9);
+  tl.to({}, { duration: 0.08 }, 0.92);
 
   // letreiro: anda sozinho; a velocidade do scroll entorta e apressa
   const loop = gsap.to(q("[data-track]"), { xPercent: -50, duration: 26, ease: "none", repeat: -1, paused: true });

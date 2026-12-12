@@ -1,42 +1,26 @@
 .root {
   position: relative;
   isolation: isolate;
-  padding-bottom: var(--space-2xl);
+  padding-bottom: var(--space-s);
 }
 
-/* a mesma crosta do fim do hero, espelhada: os dois recortes se tocam sem emenda */
-.crust {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: 100svh;
-}
-
-.crustImage {
-  position: absolute;
-  inset: 0;
-  transform: scaleY(-1);
-}
-
-.crust img {
-  object-fit: cover;
-}
-
-.crust::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgb(20 16 13 / 0.45),
-    rgb(20 16 13 / 0.72) 45%,
-    var(--c-carvao) 99%
-  );
+/* as primeiras frases sobem por cima da crosta em que o hero terminou */
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not([data-motion="reduce"])) .root {
+    margin-top: -20svh;
+  }
 }
 
 .page {
   position: relative;
-  padding: 12svh var(--gutter) 0;
+  padding: 4svh var(--gutter) 0;
+}
+
+/* folga para o índice lateral */
+@media (min-width: 1024px) {
+  .page {
+    padding-right: calc(var(--gutter) + 3.5rem);
+  }
 }
 
 .kicker {
@@ -63,14 +47,14 @@
 
 .shout {
   --wdth: 112;
-  font-size: min(8vw, 8rem);
+  font-size: min(7vw, 6.75rem);
   font-weight: 900;
   line-height: 0.9;
 }
 
 .note {
-  font-size: var(--step-3);
-  line-height: 1.12;
+  font-size: var(--step-2);
+  line-height: 1.15;
 }
 
 .word {
@@ -122,33 +106,32 @@
 }
 .row[data-row="0"] .figure {
   grid-column: 9 / 12;
-  margin-bottom: -6svh;
-}
+  }
 .row[data-row="0"] .shot {
-  aspect-ratio: 3 / 4;
+  height: 31svh;
 }
 
 .row[data-row="1"] .line {
-  grid-column: 2 / 6;
+  grid-column: 1 / 5;
 }
 .row[data-row="1"] .figure {
-  grid-column: 7 / 12;
+  grid-column: 5 / 9;
 }
 .row[data-row="1"] .shot {
-  aspect-ratio: 3 / 2;
+  height: 24svh;
 }
 
 .row[data-row="2"] .line {
   grid-column: 4 / 13;
 }
 .row[data-row="2"] .shout {
-  font-size: min(6.6vw, 7rem);
+  font-size: min(5.8vw, 6rem);
 }
 .row[data-row="2"] .figure {
   grid-column: 1 / 4;
 }
 .row[data-row="2"] .shot {
-  aspect-ratio: 4 / 5;
+  height: 27svh;
 }
 
 .row[data-row="3"] .line {
@@ -158,22 +141,22 @@
   grid-column: 8 / 12;
 }
 .row[data-row="3"] .shot {
-  aspect-ratio: 16 / 11;
+  height: 23svh;
 }
 
-.row:is([data-row="1"], [data-row="2"], [data-row="3"]) {
-  margin-top: -5svh;
+.row:is([data-row="1"], [data-row="3"]) {
+  margin-top: -4svh;
 }
 
 .row[data-row="4"] {
-  margin-top: var(--space-l);
+  margin-top: var(--space-s);
 }
 .row[data-row="4"] .line {
   grid-column: 3 / 9;
 }
 
 .row[data-row="5"] {
-  margin-top: var(--space-xl);
+  margin-top: var(--space-m);
 }
 .row[data-row="5"] .line {
   grid-column: 1 / -1;
@@ -234,8 +217,8 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-s);
-  margin-top: var(--space-xl);
-  padding-block: var(--space-l);
+  margin-top: var(--space-m);
+  padding-block: var(--space-s);
   border-block: 1px solid var(--line);
   /* marcas de chapa ao fundo */
   background: repeating-linear-gradient(115deg, transparent 0 34px, rgb(255 79 26 / 0.07) 34px 40px);
@@ -256,7 +239,7 @@
 .stat dd {
   --wdth: 100;
   text-transform: none;
-  font-size: var(--step-6);
+  font-size: var(--step-5);
   color: var(--accent);
 }
 
@@ -270,52 +253,49 @@
 @media (max-width: 767.98px) {
   .row,
   .row[data-row] {
-    margin-top: var(--space-l);
+    margin-top: var(--space-m);
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-m);
+    align-items: center;
+    gap: var(--space-s);
   }
-  .shout {
-    --wdth: 82;
-    font-size: clamp(3rem, 15vw, 5rem);
+  .row:is([data-row="1"], [data-row="3"]) {
+    flex-direction: row-reverse;
+  }
+  .line {
+    flex: 1;
+    min-width: 0;
+  }
+  .shout,
+  .row[data-row="2"] .shout {
+    --wdth: 76;
+    font-size: clamp(2.2rem, 11vw, 3.5rem);
   }
   .note {
-    font-size: var(--step-3);
-  }
-  .row[data-row="2"] .shout {
-    font-size: clamp(3rem, 15vw, 5rem);
+    font-size: var(--step-1);
   }
   .row .figure {
-    width: 72%;
-    margin: 0;
+    flex: 0 0 36%;
   }
-  .row:is([data-row="0"], [data-row="2"]) .figure {
-    align-self: flex-end;
-    width: 58%;
+  .row .shot {
+    height: auto;
+    aspect-ratio: 4 / 5;
   }
-  .row:is([data-row="1"], [data-row="3"]) .figure {
-    width: 86%;
+  .figure figcaption {
+    font-size: var(--step--1);
+    line-height: 1.2;
   }
-  .row[data-row="5"] .line {
-    align-self: center;
+  .row[data-row="5"] .shout {
+    font-size: clamp(3rem, 15vw, 5rem);
   }
 }
 
-/* movimento reduzido: sem faíscas; a crosta nasce do carvão (o hero não mergulha) */
+/* movimento reduzido: sem faíscas */
 @media (prefers-reduced-motion: reduce) {
   .sparks {
     display: none;
-  }
-  .crust::after {
-    background: linear-gradient(to bottom, var(--c-carvao), rgb(20 16 13 / 0.7) 40%, var(--c-carvao) 99%);
   }
 }
 
 :global(html[data-motion="reduce"]) .sparks {
   display: none;
-}
-
-:global(html[data-motion="reduce"]) .crust::after {
-  background: linear-gradient(to bottom, var(--c-carvao), rgb(20 16 13 / 0.7) 40%, var(--c-carvao) 99%);
 }
