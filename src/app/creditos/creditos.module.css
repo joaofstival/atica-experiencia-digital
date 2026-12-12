@@ -4,33 +4,103 @@
   background: var(--bg);
 }
 
-.page h1 {
-  font-size: var(--step-6);
+.head {
+  display: grid;
+  gap: var(--space-s);
+  max-width: 48rem;
 }
 
-.intro {
-  max-width: 60ch;
-  margin-top: var(--space-s);
+.stamp {
+  justify-self: start;
+  padding: 0.35rem 0.6rem;
+  border: 2px solid var(--fg);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  rotate: -2deg;
 }
 
-.table {
-  width: 100%;
-  margin-top: var(--space-xl);
-  border-collapse: collapse;
+.title {
+  --wdth: 60;
+  font-size: var(--step-7);
+}
+
+.lead {
+  font-size: var(--step-2);
+  line-height: 1.2;
+}
+
+.note {
+  color: var(--muted);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: var(--step--1);
 }
 
-.table th,
-.table td {
-  padding: 0.75rem 0.5rem;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
+.group {
+  display: grid;
+  gap: var(--space-m);
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-s);
+  border-top: 2px solid var(--fg);
 }
 
-.table th {
+.area {
+  --wdth: 90;
+  font-size: var(--step-3);
+}
+
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 12rem), 1fr));
+  gap: var(--space-l) var(--space-s);
+}
+
+.print {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  margin-bottom: var(--space-2xs);
+  background: var(--surface);
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.cutout {
+  padding: 8%;
+  object-fit: contain;
+}
+
+.author {
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--step-0);
+  font-weight: 700;
+}
+
+.license {
   color: var(--muted);
-  font-weight: 400;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+}
+
+.link {
+  justify-self: start;
+  padding-block: 0.3rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  text-transform: uppercase;
+}
+
+.back {
+  margin-top: var(--space-2xl);
+  font-family: var(--font-mono), ui-monospace, monospace;
   text-transform: uppercase;
 }

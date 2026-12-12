@@ -1,0 +1,258 @@
+.root {
+  position: relative;
+}
+
+.stage {
+  display: grid;
+  /* o trilho é max-content: sem isto ele alargaria a coluna e o título */
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: var(--space-l);
+  padding: var(--space-2xl) 0;
+}
+
+.head {
+  display: grid;
+  gap: var(--space-2xs);
+  padding-inline: var(--gutter);
+}
+
+.title {
+  --wdth: 68;
+  font-size: var(--step-6);
+}
+
+.notice {
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+}
+
+.rail {
+  position: relative;
+  padding-inline: var(--gutter);
+}
+
+.track {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-xl) var(--space-m);
+}
+
+.slot {
+  position: relative;
+  padding-top: 1.75rem;
+}
+
+/* o trilho */
+.slot::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  right: calc(var(--space-m) / -2);
+  left: calc(var(--space-m) / -2);
+  height: 4px;
+  background: linear-gradient(#8a7b6c, #3d322a);
+}
+
+.ticket {
+  position: relative;
+  transform-origin: 50% -1.25rem;
+}
+
+.clip {
+  position: absolute;
+  top: -1.75rem;
+  left: 50%;
+  z-index: 1;
+  width: 3.2rem;
+  height: 2.4rem;
+  translate: -50% 0;
+  border-radius: 4px 4px 10px 10px;
+  background: linear-gradient(#cbbda9, #7d6f60);
+}
+
+.paper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  min-height: 20rem;
+  padding: var(--space-l) var(--space-s) var(--space-l);
+  background: var(--c-papel);
+  color: var(--c-carvao);
+  text-align: left;
+  /* picote embaixo */
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 7px repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - 7px) no-repeat;
+}
+
+.order {
+  padding-bottom: var(--space-2xs);
+  border-bottom: 1.5px dashed rgba(20, 16, 13, 0.45);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.print {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.quote {
+  font-size: var(--step-1);
+  line-height: 1.25;
+}
+
+.name {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+}
+
+.stamp {
+  align-self: flex-end;
+  margin-top: auto;
+  padding: 0.35rem 0.55rem;
+  border: 2.5px solid #b23a12;
+  border-radius: 4px;
+  color: #b23a12;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  rotate: -7deg;
+}
+
+.last .paper {
+  background: var(--c-cheddar);
+  text-decoration: none;
+}
+
+.last .order {
+  color: var(--c-carvao);
+}
+
+.nextLabel {
+  --wdth: 70;
+  margin-block: auto;
+  font-size: var(--step-4);
+}
+
+.last a:focus-visible {
+  outline: 3px solid var(--c-papel);
+  outline-offset: -8px;
+}
+
+.hint {
+  display: none;
+}
+
+/* ---------- trilho animado ---------- */
+
+.root[data-animated] .stage {
+  height: 100svh;
+  gap: var(--space-m);
+  overflow: hidden;
+  padding: calc(var(--header-h) + var(--space-s)) 0 var(--space-l);
+}
+
+.root[data-animated] .rail {
+  padding-inline: 0;
+}
+
+.root[data-animated] .track {
+  display: flex;
+  gap: 0;
+  width: max-content;
+}
+
+.root[data-animated] .slot {
+  width: min(76vw, 20rem);
+  padding-inline: var(--space-2xs);
+}
+
+.root[data-animated] .slot::before {
+  right: 0;
+  left: 0;
+}
+
+.root[data-animated] .paper {
+  min-height: min(24rem, 52svh);
+}
+
+.hintSwipe {
+  display: none;
+}
+
+/* celular: sem pin, o trilho é arrastado */
+.root[data-swipe] .stage {
+  height: auto;
+  padding-block: calc(var(--header-h) + var(--space-s)) var(--space-l);
+}
+
+.root[data-swipe] .rail {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-block: 0.5rem 1rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.root[data-swipe] .track {
+  padding-inline: calc(50% - min(76vw, 20rem) / 2);
+}
+
+.root[data-swipe] .slot {
+  scroll-snap-align: center;
+}
+
+.root[data-swipe] .hintScroll {
+  display: none;
+}
+
+.root[data-swipe] .hintSwipe {
+  display: inline;
+}
+
+.root[data-animated] .hint {
+  display: block;
+  padding-inline: var(--gutter);
+  color: var(--muted);
+}
+
+.root[data-animated] .print {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.1s steps(14);
+}
+
+.root[data-animated] .stamp {
+  opacity: 0;
+  scale: 1.8;
+  transition:
+    opacity 0.12s 1s,
+    scale 0.25s 1s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.root[data-animated] [data-printed] .print {
+  clip-path: inset(0 0 0% 0);
+}
+
+.root[data-animated] [data-printed] .stamp {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (min-width: 1024px) {
+  .root[data-animated] .slot {
+    width: 20rem;
+    padding-inline: var(--space-2xs);
+  }
+
+  .root[data-animated] .head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
