@@ -183,6 +183,40 @@
   min-height: min(24rem, 52svh);
 }
 
+.hintSwipe {
+  display: none;
+}
+
+/* celular: sem pin, o trilho é arrastado */
+.root[data-swipe] .stage {
+  height: auto;
+  padding-block: calc(var(--header-h) + var(--space-s)) var(--space-l);
+}
+
+.root[data-swipe] .rail {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-block: 0.5rem 1rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.root[data-swipe] .track {
+  padding-inline: calc(50% - min(76vw, 20rem) / 2);
+}
+
+.root[data-swipe] .slot {
+  scroll-snap-align: center;
+}
+
+.root[data-swipe] .hintScroll {
+  display: none;
+}
+
+.root[data-swipe] .hintSwipe {
+  display: inline;
+}
+
 .root[data-animated] .hint {
   display: block;
   padding-inline: var(--gutter);
@@ -213,8 +247,8 @@
 
 @media (min-width: 1024px) {
   .root[data-animated] .slot {
-    width: 22rem;
-    padding-inline: var(--space-s);
+    width: 20rem;
+    padding-inline: var(--space-2xs);
   }
 
   .root[data-animated] .head {

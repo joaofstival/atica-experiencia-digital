@@ -67,7 +67,7 @@ export function pizzaTimeline(
     scrollTrigger: {
       trigger: root,
       start: "top top",
-      end: isDesktop ? "+=320%" : "+=240%",
+      end: isDesktop ? "+=220%" : "+=110%",
       scrub: 0.6,
       pin: stage,
       anticipatePin: 1,

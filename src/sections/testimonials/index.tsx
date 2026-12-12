@@ -24,7 +24,7 @@ export function TestimonialsSection({ meta }: SectionProps) {
           <p className={styles.notice}>{content.notice}</p>
         </header>
 
-        <div className={styles.rail}>
+        <div className={styles.rail} data-rail>
           <ul className={styles.track} role="list" data-track>
             {content.items.map((item) => (
               <li key={item.id} className={styles.slot}>
@@ -56,7 +56,10 @@ export function TestimonialsSection({ meta }: SectionProps) {
           </ul>
         </div>
 
-        <p className={clsx("t-mono", styles.hint)}>{content.hint}</p>
+        <p className={clsx("t-mono", styles.hint)}>
+          <span className={styles.hintScroll}>{content.hint}</span>
+          <span className={styles.hintSwipe}>{content.swipeHint}</span>
+        </p>
       </div>
     </div>
   );

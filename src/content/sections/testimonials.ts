@@ -14,6 +14,8 @@ export interface TestimonialsContent {
   title: string;
   notice: string;
   hint: string;
+  /** dica no celular, onde o trilho é arrastado com o dedo */
+  swipeHint: string;
   stamp: string;
   orderedBy: string;
   items: Testimonial[];
@@ -25,6 +27,7 @@ export const testimonials: TestimonialsContent = {
   title: "Trilho de comandas",
   notice: "Depoimentos fictícios, criados para demonstração.",
   hint: "Role e acompanhe a chapa despachar.",
+  swipeHint: "Arraste o trilho para o lado.",
   stamp: "Depoimento fictício",
   orderedBy: "Pedido de",
   items: [
