@@ -22,29 +22,14 @@
   min-width: 2.4em;
   height: 2.4em;
   padding-inline: 0.4em;
+  border: 1.5px dashed currentColor;
   border-radius: 999px;
-  background: var(--c-cheddar);
-  color: var(--c-carvao);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  animation: bump 0.45s var(--ease-out);
 }
 
-@keyframes bump {
-  0% {
-    transform: scale(1.35, 0.7);
-  }
-  100% {
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .count {
-    animation: none;
-  }
-}
-
-:global(html[data-motion="reduce"]) .count {
-  animation: none;
+.count[data-full] {
+  border: 1.5px solid var(--c-carvao);
+  background: var(--c-cheddar);
+  color: var(--c-carvao);
 }

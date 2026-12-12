@@ -1,6 +1,6 @@
 "use client";
 /**
- * Adicionar à comanda a partir de qualquer seção. API final da Fase 0; dono: S4.
+ * Adicionar à comanda a partir de qualquer seção. Dono: S4.
  *
  *   const addToCart = useAddToCart();
  *   <button onClick={(e) => addToCart({ productId: "o-atica" }, { source: photoRef.current })}>Quero esse</button>
@@ -38,7 +38,10 @@ export function useAddToCart() {
         return null;
       }
       const lineId = add(input);
-      void flyToCart(options.source, { image: options.image ?? assetUrl(product.cutout ?? product.image) });
+      void flyToCart(options.source, {
+        image: options.image ?? assetUrl(product.cutout ?? product.image),
+        round: !options.image && !product.cutout,
+      });
       if (!options.silent) notify(fill(ui.cart.added, { name: product.name }));
       if (options.openCart) open();
       return lineId;
