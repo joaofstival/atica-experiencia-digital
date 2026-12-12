@@ -1,0 +1,355 @@
+.root {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.stage {
+  --heat: 0;
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--bg);
+  isolation: isolate;
+}
+
+.title {
+  --wdth: 90;
+  position: absolute;
+  z-index: 5;
+  left: var(--gutter);
+  top: calc(var(--header-h) + var(--space-2xs));
+  font-size: var(--step-3);
+  color: var(--c-papel);
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.6);
+}
+
+.steps {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.step {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(10 8 6 / 0.85) 0%, rgb(10 8 6 / 0.25) 45%, rgb(10 8 6 / 0.35) 100%);
+}
+
+.mediaInner {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+}
+
+.copy {
+  position: absolute;
+  z-index: 1;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: var(--space-xl);
+  color: var(--c-papel);
+}
+
+.name {
+  --wdth: 90;
+  transform-origin: 0 100%;
+  font-size: clamp(4rem, 13vw, 13rem);
+  line-height: 0.86;
+  white-space: nowrap;
+}
+
+.caption {
+  margin-top: var(--space-s);
+  max-width: 30ch;
+  font-size: var(--step-2);
+  line-height: 1.15;
+}
+
+.readout {
+  display: none;
+}
+
+.steam {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  fill: none;
+  stroke: rgb(255 250 240 / 0.9);
+  stroke-width: 5vw;
+  stroke-linecap: round;
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.wrapped {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--bg);
+}
+
+.wrapped::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(10 8 6 / 0.85), transparent 55%);
+}
+
+.wrappedCopy {
+  position: absolute;
+  z-index: 1;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: var(--space-xl);
+  color: var(--c-papel);
+}
+
+.wrappedTitle {
+  --wdth: 90;
+  transform-origin: 0 100%;
+  font-size: clamp(3.5rem, 13vw, 13rem);
+  line-height: 0.9;
+}
+
+/* brasa que esquenta junto com o termômetro */
+.glow {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 4;
+  height: 45%;
+  background: radial-gradient(70% 100% at 50% 110%, color-mix(in srgb, var(--c-brasa) 70%, transparent), transparent 70%);
+  mix-blend-mode: screen;
+  opacity: var(--heat);
+  pointer-events: none;
+}
+
+.hud {
+  position: absolute;
+  z-index: 5;
+  right: var(--gutter);
+  top: calc(var(--header-h) + var(--space-2xs));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2xs);
+  color: var(--c-papel);
+  text-shadow: 0 2px 14px rgb(0 0 0 / 0.7);
+}
+
+.gauges {
+  display: flex;
+  gap: var(--space-m);
+  margin: 0;
+  text-align: right;
+}
+
+.gauges dt {
+  font-size: var(--step--2);
+  opacity: 0.8;
+}
+
+.gauges dd {
+  margin: 0;
+  min-width: 4ch;
+  font-size: var(--step-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.seal {
+  font-size: var(--step--2);
+  border: 1px dashed currentcolor;
+  padding: 0.2em 0.6em;
+}
+
+.rail {
+  position: absolute;
+  z-index: 5;
+  right: var(--gutter);
+  bottom: var(--space-m);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--2);
+  color: var(--c-papel);
+}
+
+.rail li {
+  opacity: 0.45;
+}
+
+.rail li::after {
+  content: "";
+  display: inline-block;
+  width: 1.5rem;
+  height: 2px;
+  margin-left: 0.6em;
+  vertical-align: middle;
+  background: currentcolor;
+  transform: scaleX(0.35);
+  transform-origin: right;
+  transition: transform 0.3s;
+}
+
+.rail li[data-on] {
+  opacity: 1;
+  color: var(--c-cheddar);
+}
+
+.rail li[data-on]::after {
+  transform: scaleX(1);
+}
+
+/* ---------- celular: imagem em cima, texto embaixo ---------- */
+@media (max-width: 767.98px) {
+  .media {
+    bottom: auto;
+    height: 68svh;
+  }
+
+  .media::after {
+    background: linear-gradient(to top, var(--bg) 0%, transparent 30%, transparent 70%, rgb(10 8 6 / 0.6) 100%);
+  }
+
+  .copy {
+    bottom: 6.25rem;
+  }
+
+  .wrappedCopy {
+    bottom: 6.25rem;
+  }
+
+  .name {
+    font-size: 18vw;
+  }
+
+  .caption {
+    font-size: var(--step-1);
+  }
+
+  .gauges dd {
+    font-size: var(--step-2);
+  }
+
+  .rail {
+    left: var(--gutter);
+    bottom: 3.75rem;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .rail li::after {
+    display: none;
+  }
+}
+
+/* ---------- movimento reduzido: os passos em sequência, parados ---------- */
+.root[data-static] .stage {
+  height: auto;
+  min-height: 0;
+  padding: var(--space-xl) var(--gutter);
+}
+
+.root[data-static] .title,
+.root[data-static] .hud,
+.root[data-static] .steps,
+.root[data-static] .wrapped {
+  position: relative;
+  inset: auto;
+  color: var(--fg);
+  text-shadow: none;
+}
+
+.root[data-static] .hud {
+  align-items: flex-start;
+  margin-block: var(--space-2xs) var(--space-m);
+}
+
+.root[data-static] .gauges,
+.root[data-static] .rail,
+.root[data-static] .steam,
+.root[data-static] .glow {
+  display: none;
+}
+
+.root[data-static] .steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: var(--space-l) var(--space-m);
+}
+
+.root[data-static] .step {
+  position: relative;
+  inset: auto;
+}
+
+.root[data-static] .media {
+  position: relative;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.root[data-static] .media::after {
+  display: none;
+}
+
+.root[data-static] .copy {
+  position: static;
+  padding-top: var(--space-s);
+  color: var(--fg);
+}
+
+.root[data-static] .name {
+  font-size: var(--step-4);
+}
+
+.root[data-static] .caption {
+  font-size: var(--step-1);
+}
+
+.root[data-static] .readout {
+  display: block;
+  margin-top: var(--space-2xs);
+  color: var(--accent);
+}
+
+.root[data-static] .wrapped {
+  height: min(70svh, 40rem);
+  margin-top: var(--space-xl);
+}
+
+.root[data-static] .wrappedCopy {
+  color: var(--c-papel);
+}
+
+.root[data-static] .wrappedTitle {
+  font-size: var(--step-5);
+}
+
+.root[data-static] .title {
+  margin-bottom: var(--space-s);
+}
