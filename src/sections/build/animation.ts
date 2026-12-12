@@ -88,8 +88,7 @@ export function buildScene(
 
   // 3. carne: a bola cai e vira disco (smash)
   tl.to(piece("carne"), { yPercent: stack("carne"), duration: 0.6, ease: "power3.in" }, 2);
-  tl.to(ball, { rotation: 60, duration: 0.6 }, 2);
-  tl.to(ball, { scaleX: 2, scaleY: 0.34, duration: 0.3, ease: "power4.in" }, 2.6);
+  tl.to(ball, { scaleX: 2.1, scaleY: 0.36, duration: 0.3, ease: "power4.in" }, 2.6);
   tl.to(ball, { autoAlpha: 0, duration: 0.12 }, 2.88);
   tl.fromTo(
     art("carne"),
@@ -126,7 +125,7 @@ export function buildScene(
   ScrollTrigger.create({
     trigger: q("[data-scene]")[0],
     start: "top top",
-    end: isDesktop ? "+=260%" : "+=170%",
+    end: isDesktop ? "+=195%" : "+=80%",
     pin: true,
     anticipatePin: 1,
     invalidateOnRefresh: true,
