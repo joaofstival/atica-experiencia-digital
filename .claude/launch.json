@@ -12,6 +12,16 @@
       "port": 3000
     },
     {
+      "name": "atica-prod",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "start",
+        "--port",
+        "3010"
+      ],
+      "port": 3010
+    },
+    {
       "name": "atica-s1",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": [

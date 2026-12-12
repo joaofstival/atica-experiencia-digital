@@ -90,7 +90,7 @@ export const build: BuildContent = {
     assemble: "Montar",
     order: "Quero esse",
     priceNote: "preço ilustrativo",
-    seal: "Montagem ilustrativa · marca fictícia",
+    seal: "Montagem ilustrativa",
     hint: "Role para montar",
   },
 };

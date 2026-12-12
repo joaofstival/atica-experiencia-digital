@@ -85,5 +85,5 @@ export const manifesto: ManifestoContent = {
     { value: 90, suffix: "s", label: "de smash" },
     { value: 2, label: "discos no Atiça" },
   ],
-  disclaimer: "Dados ilustrativos · marca fictícia",
+  disclaimer: "Dados ilustrativos",
 };

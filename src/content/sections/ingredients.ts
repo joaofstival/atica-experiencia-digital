@@ -151,5 +151,5 @@ export const ingredients: IngredientsContent = {
     text: "Agora é com o fogo.",
     image: { ...carneImage, alt: "" },
   },
-  disclaimer: "Composição e textos ilustrativos · marca fictícia",
+  disclaimer: "Composição e textos ilustrativos",
 };

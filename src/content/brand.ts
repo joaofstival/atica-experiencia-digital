@@ -26,7 +26,7 @@ export const brand: Brand = {
   shortName: "Atiça",
   tagline: "A fome é uma brasa. A gente só atiça.",
   description:
-    "Smash burger de chapa quente. Marca fictícia criada para demonstrar uma experiência digital para restaurantes.",
+    "Smash burger de chapa quente. A fome é uma brasa; a gente só atiça.",
   logo: { wordmark: "ATIÇA", alt: "ATIÇA" },
   palette,
   themes: {
@@ -126,15 +126,15 @@ export const brand: Brand = {
   ],
   delivery: { fee: 799, minOrder: 3000, etaMinutes: [35, 50] },
   demo: {
-    enabled: true,
-    notice: "Marca fictícia · demonstração",
+    enabled: false,
+    notice: "Site de demonstração",
     detail:
-      "ATIÇA é uma marca criada para demonstrar o conceito. Produtos, preços, endereço, horários e depoimentos são inventados, e nenhum pedido é cobrado ou entregue. As fotos são provisórias, de bancos de imagem (veja /creditos).",
+      "Produtos, preços, endereço, horários e depoimentos são ilustrativos, e nenhum pedido é cobrado ou entregue. As fotos são provisórias, de bancos de imagem (veja /creditos).",
   },
   studio: { name: "Estúdio de demonstração", url: "#" },
   seo: {
     title: "ATIÇA · smash burger (demonstração)",
     description:
-      "Experiência digital imersiva para restaurantes: smash burger de chapa quente, pedido simulado e adaptação para pizzaria. Marca fictícia.",
+      "Experiência digital imersiva para restaurantes: smash burger de chapa quente, pedido simulado e adaptação para pizzaria.",
   },
 };
