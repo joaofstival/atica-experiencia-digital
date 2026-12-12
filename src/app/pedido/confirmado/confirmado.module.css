@@ -1,0 +1,208 @@
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-l);
+  min-height: 100svh;
+  padding: calc(var(--header-h) + var(--space-l)) var(--gutter) var(--space-3xl);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 0.75rem 1rem;
+}
+
+.seal {
+  grid-column: 1;
+  justify-self: start;
+  padding: 0.35rem 0.7rem;
+  border: 1.5px dashed currentColor;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+  text-transform: uppercase;
+}
+
+.number {
+  grid-column: 1;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step-1);
+  text-transform: uppercase;
+}
+
+.number strong {
+  display: block;
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--step-5);
+  font-variation-settings: "wdth" 130;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.stamp {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: clamp(104px, 16vw, 200px);
+  fill: currentColor;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  animation: spin 18s linear infinite;
+}
+
+.stamp[data-done] {
+  animation-play-state: paused;
+}
+
+.drop {
+  fill: var(--c-brasa);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* o status é prensado como um smash: largura abre ao trocar */
+.word {
+  --wdth: 120;
+  font-size: var(--step-6);
+  font-weight: 900;
+  transform-origin: left bottom;
+  animation: press 0.7s var(--ease-smash);
+}
+
+@keyframes press {
+  from {
+    font-variation-settings: "wdth" 50;
+    transform: translateY(-0.5em) scaleY(1.35);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+.note {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: var(--step-1);
+  font-style: italic;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  text-transform: uppercase;
+}
+
+.track li {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.track li[data-state="current"] {
+  font-weight: 700;
+}
+
+.bar {
+  height: 14px;
+  overflow: hidden;
+  background: rgb(20 16 13 / 0.18);
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  background: var(--c-carvao);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.track li[data-state="done"] .bar > span {
+  transform: none;
+}
+
+.track li[data-state="current"] .bar > span {
+  animation: fill linear forwards;
+}
+
+@keyframes fill {
+  to {
+    transform: none;
+  }
+}
+
+.ticket {
+  --tooth: 14px;
+  display: grid;
+  gap: 0.6rem;
+  width: min(100%, 460px);
+  padding: calc(var(--tooth) + 0.75rem) 1.25rem;
+  background: var(--c-papel);
+  color: var(--c-carvao);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+  -webkit-mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x;
+}
+
+.ticket h2 {
+  padding-bottom: 0.5rem;
+  border-bottom: 1.5px dashed currentColor;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ticket ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.total {
+  padding-top: 0.5rem;
+  border-top: 1.5px dashed currentColor;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp,
+  .word,
+  .track li[data-state="current"] .bar > span {
+    animation: none;
+  }
+  .track li[data-state="current"] .bar > span {
+    transform: scaleX(0.5);
+  }
+}
+
+:global(html[data-motion="reduce"]) .stamp,
+:global(html[data-motion="reduce"]) .word {
+  animation: none;
+}
+
+:global(html[data-motion="reduce"]) .track li[data-state="current"] .bar > span {
+  animation: none;
+  transform: scaleX(0.5);
+}
