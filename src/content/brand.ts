@@ -129,9 +129,9 @@ export const brand: Brand = {
     enabled: true,
     notice: "Marca fictícia · demonstração",
     detail:
-      "ATIÇA é uma marca criada para demonstrar o conceito. Produtos, preços, endereço, depoimentos e dados são ilustrativos. As fotos são provisórias, de bancos de imagem (veja os créditos).",
+      "ATIÇA é uma marca criada para demonstrar o conceito. Produtos, preços, endereço, horários e depoimentos são inventados, e nenhum pedido é cobrado ou entregue. As fotos são provisórias, de bancos de imagem (veja /creditos).",
   },
-  studio: { name: "Seu estúdio", url: "#" },
+  studio: { name: "Estúdio de demonstração", url: "#" },
   seo: {
     title: "ATIÇA · smash burger (demonstração)",
     description:
