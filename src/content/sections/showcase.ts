@@ -45,6 +45,7 @@ export interface ShowcaseContent {
   jumpLabel: string;
   featured: {
     badge: string;
+    stripLabel: string;
     ingredientsTitle: string;
     highlightsTitle: string;
     stepsTitle: string;
@@ -76,6 +77,7 @@ export const showcase: ShowcaseContent = {
   jumpLabel: "Ir para {name}",
   featured: {
     badge: "Lanche da casa",
+    stripLabel: "Mais sobre o lanche (role para o lado)",
     ingredientsTitle: "Vai no lanche",
     highlightsTitle: "Por que pedir",
     stepsTitle: "Na chapa",

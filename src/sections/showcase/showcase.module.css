@@ -10,7 +10,7 @@
 .intro {
   display: grid;
   gap: var(--space-2xs);
-  padding: var(--space-2xl) var(--gutter) var(--space-l);
+  padding: var(--space-xl) var(--gutter) var(--space-s);
 }
 
 .heading {
@@ -301,6 +301,10 @@
 .ticket dd {
   margin: 0;
   font-weight: 700;
+}
+
+.features {
+  display: contents;
 }
 
 /* ---------------------------------------------------------------- 02 · fumaça */
@@ -774,6 +778,70 @@
 .flights img {
   width: 100%;
   height: auto;
+}
+
+/* abaixo de 1024px: cenas mais curtas; a ficha do Atiça vira uma faixa que rola para o lado */
+@media (max-width: 1023.98px) {
+  .scene {
+    gap: var(--space-xs);
+    padding-block: var(--space-l);
+  }
+
+  .art {
+    height: min(80vw, 36svh);
+  }
+
+  .smash .art {
+    height: min(86vw, 40svh);
+  }
+
+  .smashHero {
+    left: calc(50% - min(43vw, 20svh));
+    width: min(86vw, 40svh);
+  }
+
+  .order .ingredients,
+  .order .highlights {
+    display: none;
+  }
+
+  .tagline {
+    font-size: var(--step-1);
+  }
+
+  .features {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-m);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: var(--space-2xs) var(--gutter);
+    overflow-x: auto;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .features .column {
+    display: contents;
+  }
+
+  .features .feature {
+    flex: 0 0 min(76%, 340px);
+    scroll-snap-align: start;
+  }
+
+  .garden .art {
+    height: 100vw;
+    max-height: 50svh;
+  }
+
+  .heatHero {
+    height: min(74vw, 32svh);
+  }
+
+  .gauge .heatMacro {
+    display: none;
+  }
 }
 
 /* ================================================================ ≥ 1024px */

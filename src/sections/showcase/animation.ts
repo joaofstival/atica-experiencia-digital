@@ -291,6 +291,21 @@ function film(root: HTMLElement, canHover: boolean) {
   // estado inicial: só a primeira cena
   gsap.set(scenes.slice(1), { autoAlpha: 0 });
 
+  // a foto do próximo é carregada antes de a miniatura aparecer (senão ela chega vazia)
+  let near = false;
+  const prime = (index: number) => {
+    if (!near) return;
+    scenes.slice(index, index + 2).forEach((scene) => scene.querySelectorAll("img").forEach((img) => (img.loading = "eager")));
+  };
+  ScrollTrigger.create({
+    trigger: stage,
+    start: "top bottom+=100%",
+    onEnter: () => {
+      near = true;
+      prime(Math.max(0, active));
+    },
+  });
+
   let active = -1;
   const show = (index: number) => {
     if (index === active) return;
@@ -305,12 +320,13 @@ function film(root: HTMLElement, canHover: boolean) {
     next.disabled = index >= scenes.length - 1;
     scenes.forEach((scene, i) => (scene.inert = i !== index));
     heat?.toggle(scenes[index] === heatScene);
+    prime(index);
   };
 
   const trigger = ScrollTrigger.create({
     trigger: stage,
     start: "top top",
-    end: "+=600%",
+    end: "+=460%",
     pin: true,
     anticipatePin: 1,
     scrub: 0.5,

@@ -4,6 +4,7 @@ import { useRef } from "react";
 import type { CSSProperties, ReactNode, RefObject } from "react";
 import { useAddToCart } from "@/components/cart/useAddToCart";
 import { Media } from "@/components/media/Media";
+import { defaultSelections } from "@/components/product/defaults";
 import { DetailLink, PhotoAnchor } from "@/components/product/shared-photo";
 import { Button } from "@/components/ui/Button";
 import { showcase } from "@/content/sections/showcase";
@@ -21,18 +22,6 @@ export interface SceneProps {
 
 const originKey = (product: Product) => `vitrine-${product.id}`;
 
-/** Escolhas padrão dos grupos obrigatórios, para o pedido rápido. */
-function quickSelections(product: Product) {
-  return Object.fromEntries(
-    (product.optionGroups ?? [])
-      .filter((g) => g.required || g.defaultChoice)
-      .map((g) => {
-        const value = g.defaultChoice ?? g.choices[0]?.id;
-        return [g.id, Array.isArray(value) ? value : value ? [value] : []];
-      }),
-  );
-}
-
 /** Nome, preço e os dois botões: igual nas cinco cenas, para o pedido estar sempre à mão. */
 function Order({ product, source, children }: { product: Product; source: RefObject<HTMLElement | null>; children?: ReactNode }) {
   const addToCart = useAddToCart();
@@ -44,7 +33,7 @@ function Order({ product, source, children }: { product: Product; source: RefObj
         <p className={styles.price}>{formatMoney(product.price)}</p>
         <Button
           onClick={() =>
-            addToCart({ productId: product.id, selections: quickSelections(product) }, { source: source.current })
+            addToCart({ productId: product.id, selections: defaultSelections(product.optionGroups) }, { source: source.current })
           }
           className={styles.cta}
         >
@@ -135,62 +124,64 @@ export function SmashScene(props: SceneProps) {
       </div>
       <Order product={product} source={source} />
 
-      <div className={`${styles.column} ${styles.left}`}>
-        <section className={styles.feature} data-feature="0" data-late="">
-          <h4>{copy.ingredientsTitle}</h4>
-          <ul role="list" className={styles.lines}>
-            {product.ingredients.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-        <section className={styles.feature} data-feature="2" data-late="">
-          <h4>{copy.stepsTitle}</h4>
-          <ol role="list" className={styles.steps}>
-            {copy.steps.map((step, i) => (
-              <li key={step}>
-                <span aria-hidden="true">{i + 1}</span>
-                {step}
-              </li>
-            ))}
-          </ol>
-        </section>
-        <section className={`${styles.feature} ${styles.ticket}`} data-feature="4" data-late="">
-          <h4>{copy.specsTitle}</h4>
-          <dl>
-            {copy.specs.map((spec) => (
-              <div key={spec.label}>
-                <dt>{spec.label}</dt>
-                <dd>{spec.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      </div>
-      <div className={`${styles.column} ${styles.right}`}>
-        <section className={styles.feature} data-feature="1" data-late="">
-          <h4>{copy.highlightsTitle}</h4>
-          <ul role="list" className={styles.stamps}>
-            {product.highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-        {textures.length > 0 && (
-          <section className={styles.feature} data-feature="3" data-late="">
-            <h4>{copy.texturesTitle}</h4>
-            <ul role="list" className={styles.textures}>
-              {textures.slice(0, 3).map((asset, i) => (
-                <li key={copy.textures[i] ?? i}>
-                  <span className={styles.texture} style={{ clipPath: LACE_POLYGON }}>
-                    <Media asset={asset} sizes="(min-width: 1024px) 8vw, 28vw" fill />
-                  </span>
-                  <span>{copy.textures[i]}</span>
-                </li>
+      <div className={styles.features} role="region" aria-label={copy.stripLabel} tabIndex={0}>
+        <div className={`${styles.column} ${styles.left}`}>
+          <section className={styles.feature} data-feature="0" data-late="">
+            <h4>{copy.ingredientsTitle}</h4>
+            <ul role="list" className={styles.lines}>
+              {product.ingredients.map((item) => (
+                <li key={item}>{item}</li>
               ))}
             </ul>
           </section>
-        )}
+          <section className={styles.feature} data-feature="2" data-late="">
+            <h4>{copy.stepsTitle}</h4>
+            <ol role="list" className={styles.steps}>
+              {copy.steps.map((step, i) => (
+                <li key={step}>
+                  <span aria-hidden="true">{i + 1}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </section>
+          <section className={`${styles.feature} ${styles.ticket}`} data-feature="4" data-late="">
+            <h4>{copy.specsTitle}</h4>
+            <dl>
+              {copy.specs.map((spec) => (
+                <div key={spec.label}>
+                  <dt>{spec.label}</dt>
+                  <dd>{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </div>
+        <div className={`${styles.column} ${styles.right}`}>
+          <section className={styles.feature} data-feature="1" data-late="">
+            <h4>{copy.highlightsTitle}</h4>
+            <ul role="list" className={styles.stamps}>
+              {product.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+          {textures.length > 0 && (
+            <section className={styles.feature} data-feature="3" data-late="">
+              <h4>{copy.texturesTitle}</h4>
+              <ul role="list" className={styles.textures}>
+                {textures.slice(0, 3).map((asset, i) => (
+                  <li key={copy.textures[i] ?? i}>
+                    <span className={styles.texture} style={{ clipPath: LACE_POLYGON }}>
+                      <Media asset={asset} sizes="(min-width: 1024px) 8vw, 28vw" fill />
+                    </span>
+                    <span>{copy.textures[i]}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
       </div>
     </Scene>
   );
