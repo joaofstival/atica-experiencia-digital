@@ -3,9 +3,9 @@
  * CTA final — dono: S5. Gesto: Smash (o botão-hambúrguer se prensa ao pedir).
  */
 import clsx from "clsx";
-import Link from "next/link";
 import { useRef } from "react";
 import type { SectionProps } from "@/components/layout/SectionShell";
+import { TransitionLink } from "@/components/ui/TransitionLink";
 import { brand } from "@/content/brand";
 import { cta as content } from "@/content/sections/cta";
 import { useCartCount } from "@/lib/cart/store";
@@ -49,9 +49,9 @@ export function CtaSection({ meta }: SectionProps) {
                 {off ? (
                   <div className={clsx(styles.channel, styles.channelOff)}>{body}</div>
                 ) : (
-                  <Link href={link.url} className={styles.channel}>
+                  <TransitionLink href={link.url} className={styles.channel}>
                     {body}
-                  </Link>
+                  </TransitionLink>
                 )}
               </li>
             );

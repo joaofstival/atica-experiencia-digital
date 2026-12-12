@@ -5,11 +5,11 @@
  */
 import clsx from "clsx";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { TransitionLink } from "@/components/ui/TransitionLink";
 import { Media } from "@/components/media/Media";
 import { siteContent } from "@/content";
 import { brand } from "@/content/brand";
-import { creditsContent as t } from "@/content/sections/cta";
+import { creditsContent as t } from "@/content/sections/footer";
 import { fill } from "@/content/ui";
 import { collectCredits } from "@/lib/credits";
 import { findThumbnails } from "./thumbnails";
@@ -77,7 +77,7 @@ export default function CreditosPage() {
       ))}
 
       <p className={styles.back}>
-        <Link href="/">{t.back}</Link>
+        <TransitionLink href="/">{t.back}</TransitionLink>
       </p>
     </div>
   );

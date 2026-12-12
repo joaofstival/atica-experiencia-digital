@@ -2,10 +2,9 @@
  * 404 — dono: S5.
  */
 import clsx from "clsx";
-import Link from "next/link";
 import { Media } from "@/components/media/Media";
-import { Button } from "@/components/ui/Button";
-import { notFoundContent as t } from "@/content/sections/cta";
+import { TransitionLink } from "@/components/ui/TransitionLink";
+import { notFoundContent as t } from "@/content/sections/footer";
 import { pizzaContent } from "@/content/sections/pizza";
 import styles from "./not-found.module.css";
 
@@ -17,12 +16,12 @@ export default function NotFound() {
         <h1 className={clsx("t-display", styles.title)}>{t.title}</h1>
         <p className={clsx("t-serif", styles.text)}>{t.text}</p>
         <div className={styles.actions}>
-          <Button href="/cardapio" size="lg">
+          <TransitionLink href="/cardapio" className={clsx("t-mono", styles.menu)}>
             {t.menu}
-          </Button>
-          <Link href="/" className="t-mono">
+          </TransitionLink>
+          <TransitionLink href="/" className="t-mono">
             {t.home}
-          </Link>
+          </TransitionLink>
         </div>
       </div>
       <div className={styles.photo}>

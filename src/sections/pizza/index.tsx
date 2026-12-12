@@ -7,13 +7,13 @@
  * atos em camadas de um único palco fixo.
  */
 import clsx from "clsx";
-import Link from "next/link";
 import { useRef } from "react";
 import { useAddToCart } from "@/components/cart/useAddToCart";
 import type { SectionProps } from "@/components/layout/SectionShell";
 import { FrameSequence, type FrameSequenceHandle } from "@/components/media/FrameSequence";
 import { Media } from "@/components/media/Media";
 import { Button } from "@/components/ui/Button";
+import { TransitionLink } from "@/components/ui/TransitionLink";
 import { getProduct } from "@/content/menu";
 import { pizzaContent as content } from "@/content/sections/pizza";
 import type { Product } from "@/content/types";
@@ -172,9 +172,9 @@ export function PizzaSection({ meta }: SectionProps) {
                     >
                       {content.flavors.add}
                     </Button>
-                    <Link href={`/cardapio/${product.slug}`} className={clsx("t-mono", styles.customize)}>
+                    <TransitionLink href={`/cardapio/${product.slug}`} className={clsx("t-mono", styles.customize)}>
                       {content.flavors.customize}
-                    </Link>
+                    </TransitionLink>
                   </div>
                 </article>
               </li>

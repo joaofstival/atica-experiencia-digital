@@ -6,9 +6,10 @@ import clsx from "clsx";
 import Link from "next/link";
 import { useRef } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { TransitionLink } from "@/components/ui/TransitionLink";
 import { brand } from "@/content/brand";
 import { navigation } from "@/content/navigation";
-import { footerContent as t } from "@/content/sections/cta";
+import { footerContent as t } from "@/content/sections/footer";
 import { gsap } from "@/lib/gsap";
 import { useSectionMotion } from "@/lib/motion";
 import styles from "./Footer.module.css";
@@ -87,13 +88,17 @@ export function Footer() {
         <nav aria-label="Rodapé">
           <h2 className={styles.label}>{t.nav}</h2>
           <ul className={styles.nav} role="list">
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
+            {navigation.map((item) => {
+              // âncora da home rola; troca de página ganha transição
+              const NavLink = item.href.includes("#") ? Link : TransitionLink;
+              return (
+                <li key={item.href}>
+                  <NavLink href={item.href}>{item.label}</NavLink>
+                </li>
+              );
+            })}
             <li>
-              <Link href="/creditos">{t.credits}</Link>
+              <TransitionLink href="/creditos">{t.credits}</TransitionLink>
             </li>
           </ul>
         </nav>
