@@ -47,7 +47,7 @@ export function HeroSection() {
           <div ref={photo} className={styles.frame} data-front>
             <div className={styles.plate} data-plate>
               <div className={styles.cutout}>
-                <Media asset={hero.cutout} sizes={photoSizes} fill />
+                <Media asset={hero.cutout} sizes={photoSizes} preload fill />
               </div>
             </div>
           </div>

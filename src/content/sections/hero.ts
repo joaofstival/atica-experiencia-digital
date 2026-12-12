@@ -8,7 +8,7 @@ import tomate from "@/assets/media/hero/tomate.webp";
 import alface from "@/assets/media/hero/alface.webp";
 import pepino from "@/assets/media/hero/pepino.webp";
 import cebolaRoxa from "@/assets/media/hero/cebola-roxa.webp";
-import aneisCebola from "@/assets/media/hero/aneis-cebola.webp";
+import pimenta from "@/assets/media/hero/pimenta.webp";
 import crosta from "@/assets/media/hero/crosta.jpg";
 
 export interface HeroContent {
@@ -48,12 +48,27 @@ export const hero: HeroContent = {
     { src: cebolaRoxa, alt: "", cutout: true, credit: unsplash("K8", "0_fkPHulv-M") },
     { src: alface, alt: "", cutout: true, credit: unsplash("Gabriel Mihalcea", "5MU_4hPl67Y") },
     { src: pepino, alt: "", cutout: true, credit: unsplash("Markus Winkler", "L8GbxVUQ-f0") },
-    { src: aneisCebola, alt: "", cutout: true, credit: unsplash("Mockup Graphics", "pleChDr5d4w") },
+    {
+      src: pimenta,
+      alt: "",
+      cutout: true,
+      credit: {
+        author: "Lisa Fotios",
+        source: "Pexels",
+        url: "https://www.pexels.com/photo/red-chili-pepper-on-white-surface-4724586/",
+        license: "Licença Pexels",
+      },
+    },
   ],
   crust: {
     src: crosta,
-    alt: "Macro da crosta escura e brilhante de uma carne selada",
-    credit: unsplash("Dima Solomin", "2xTuJ7fY-zE"),
+    alt: "Discos de smash na chapa, com borda rendada e gordura brilhando",
+    credit: {
+      author: "Lucas Porras",
+      source: "Pexels",
+      url: "https://www.pexels.com/photo/juicy-burger-patties-cooking-on-grill-36727276/",
+      license: "Licença Pexels",
+    },
   },
   cta: { label: "Pedir O Atiça", productId: "o-atica" },
   scrollHint: "Role para chegar na crosta",

@@ -126,11 +126,10 @@
   rotate: -10deg;
 }
 .slot[data-slot="4"] {
-  top: 20%;
-  left: 8%;
-  width: 9vw;
-  rotate: -30deg;
-  filter: blur(1.5px) brightness(0.8);
+  top: 15%;
+  left: 9%;
+  width: 5.5vw;
+  rotate: -42deg;
 }
 
 .copy {
@@ -283,7 +282,7 @@
   .slot[data-slot="4"] {
     top: 10%;
     left: 42%;
-    width: 17vw;
+    width: 10vw;
   }
 }
 
