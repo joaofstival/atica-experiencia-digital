@@ -5,7 +5,6 @@
  * Serve para qualquer Product (burgers, acompanhamentos, bebidas, pizzas): cada bloco só
  * aparece quando o produto tem os dados. Usado pela página /cardapio/[slug] e pelo painel.
  */
-import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import type { FormEvent, PointerEvent as ReactPointerEvent } from "react";
 import { useAddToCart } from "@/components/cart/useAddToCart";
@@ -14,21 +13,14 @@ import { Button } from "@/components/ui/Button";
 import { productDetail as copy } from "@/content/sections/showcase";
 import type { OptionGroup, Product } from "@/content/types";
 import { fill, ui } from "@/content/ui";
+import { TransitionLink } from "@/components/ui/TransitionLink";
 import { unitPrice } from "@/lib/cart/pricing";
 import { MAX_QUANTITY, useCart } from "@/lib/cart/store";
 import { formatMoney } from "@/lib/format";
+import { defaultSelections } from "./defaults";
 import styles from "./ProductDetail.module.css";
 
 const DEFAULT_ADDON_MAX = 5;
-
-function initialSelections(groups: OptionGroup[] = []) {
-  return Object.fromEntries(
-    groups.map((group) => {
-      const value = group.defaultChoice;
-      return [group.id, value === undefined ? [] : Array.isArray(value) ? value : [value]];
-    }),
-  ) as Record<string, string[]>;
-}
 
 interface ProductDetailProps {
   product: Product;
@@ -41,10 +33,12 @@ export function ProductDetail({ product, variant = "page", onSeeCart }: ProductD
   const isModal = variant === "modal";
   const uid = useId();
   // o recorte mostra o lanche inteiro em qualquer proporção de tela
-  const photos = [product.cutout ?? product.image, ...(product.gallery ?? [])];
+  // recorte: inteiro, centrado, sobre a cor do tema. Foto: preenche o quadro respeitando o `focal`.
+  const main = product.cutout ? { ...product.cutout, cutout: true } : product.image;
+  const photos = [main, ...(product.gallery ?? [])].map((photo) => (photo.cutout ? { ...photo, focal: undefined } : photo));
 
   const [active, setActive] = useState(0);
-  const [selections, setSelections] = useState(() => initialSelections(product.optionGroups));
+  const [selections, setSelections] = useState(() => defaultSelections(product.optionGroups));
   const [removed, setRemoved] = useState<string[]>([]);
   const [addons, setAddons] = useState<Record<string, number>>({});
   const [notes, setNotes] = useState("");
@@ -136,7 +130,7 @@ export function ProductDetail({ product, variant = "page", onSeeCart }: ProductD
                 aria-label={`${fill(copy.galleryItem, { n: index + 1 })}: ${photo.alt}`}
                 onClick={() => setActive(index)}
               >
-                <Media asset={{ ...photo, alt: "" }} sizes="80px" fill />
+                <Media asset={{ ...photo, alt: "" }} sizes="80px" fill className={photo.cutout ? styles.thumbCutout : undefined} />
               </button>
             ))}
           </div>
@@ -146,9 +140,9 @@ export function ProductDetail({ product, variant = "page", onSeeCart }: ProductD
       <form className={styles.info} onSubmit={submit} noValidate data-fade="">
         <div className={styles.scroll} data-lenis-prevent={isModal ? "" : undefined}>
           {!isModal && (
-            <Link href="/cardapio" className={styles.back}>
+            <TransitionLink href="/cardapio" className={styles.back}>
               {ui.product.back}
-            </Link>
+            </TransitionLink>
           )}
           <header className={styles.head}>
             {product.badges?.length ? (

@@ -209,6 +209,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* recortes (bebidas, acompanhamentos) aparecem inteiros */
+.thumb img.cutout,
+.frame img.cutout {
+  object-fit: contain;
+}
+
 /* ---------------------------------------------------------------- foto no cursor */
 
 .float {

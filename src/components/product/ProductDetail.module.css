@@ -109,6 +109,11 @@
   object-fit: cover;
 }
 
+.thumb img.thumbCutout {
+  padding: 4px;
+  object-fit: contain;
+}
+
 .thumb[aria-pressed="true"] {
   border-color: var(--c-papel);
   box-shadow: 0 0 0 2px var(--c-carvao);

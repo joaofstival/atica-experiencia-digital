@@ -173,7 +173,7 @@ export function CardapioList() {
                         onBlur={leave}
                       >
                         <span className={styles.thumb}>
-                          <Media asset={product.image} sizes="96px" fill />
+                          <Media asset={product.image} sizes="96px" fill className={product.image.cutout ? styles.cutout : undefined} />
                           <PhotoAnchor originKey={`menu-${product.id}`} />
                         </span>
                         <span className={styles.text}>
@@ -208,7 +208,12 @@ export function CardapioList() {
         {floating &&
           flat.map((product) => (
             <div key={product.id} className={styles.frame} data-active={preview.id === product.id ? "" : undefined}>
-              <Media asset={{ ...product.image, alt: "" }} sizes="300px" fill />
+              <Media
+                asset={{ ...product.image, alt: "" }}
+                sizes="300px"
+                fill
+                className={product.image.cutout ? styles.cutout : undefined}
+              />
               <PhotoAnchor originKey={`menu-float-${product.id}`} />
             </div>
           ))}
