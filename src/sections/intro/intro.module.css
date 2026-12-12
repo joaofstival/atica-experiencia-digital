@@ -1,0 +1,140 @@
+@property --intro-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  overflow: hidden;
+}
+
+:global(html:is([data-intro="play"], [data-intro="skip"])) .intro {
+  display: grid;
+  place-items: center;
+}
+
+:global(html[data-intro="skip"]) .intro {
+  animation: out 0.18s forwards;
+  pointer-events: none;
+}
+
+/* o escuro: um furo circular cresce a partir da faísca, com a borda em brasa */
+.dark {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle,
+    var(--c-cheddar) var(--intro-r),
+    var(--c-brasa) calc(var(--intro-r) + 6px),
+    var(--c-carvao) calc(var(--intro-r) + 90px)
+  );
+  mask-image: radial-gradient(circle, transparent var(--intro-r), #000 calc(var(--intro-r) + 1.5px));
+  animation: hole 0.62s 0.95s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+
+.spark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c-cheddar);
+  box-shadow:
+    0 0 24px 8px var(--c-brasa),
+    0 0 90px 40px rgb(255 79 26 / 0.35);
+  animation: spark 1s ease-in forwards;
+}
+
+.word {
+  position: relative;
+  color: var(--c-papel);
+  --logo-drop: var(--c-cheddar);
+  animation: leave 0.24s 0.93s ease-in forwards;
+}
+
+.word > span {
+  font-size: min(19vw, 34svh);
+  animation: press 0.65s 0.2s var(--ease-smash) both;
+}
+
+.word svg {
+  animation: drip 0.36s 0.66s var(--ease-smash) both;
+}
+
+@keyframes hole {
+  to {
+    --intro-r: 120vmax;
+  }
+}
+
+/* acende, falha como fósforo e estoura */
+@keyframes spark {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  18% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  88% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(9);
+  }
+}
+
+@keyframes press {
+  from {
+    opacity: 0;
+    font-variation-settings: "wdth" 50;
+    transform: scaleY(1.7);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    font-variation-settings: "wdth" 150;
+    transform: none;
+  }
+}
+
+@keyframes drip {
+  from {
+    opacity: 0;
+    transform: translateY(-0.45em) scale(0.5, 1.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

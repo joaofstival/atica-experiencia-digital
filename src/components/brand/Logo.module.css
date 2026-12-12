@@ -9,3 +9,20 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+
+.cedilla {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+}
+
+.drop {
+  position: absolute;
+  top: 0.78em;
+  left: 50%;
+  width: 0.24em;
+  height: 0.34em;
+  translate: -50% 0;
+  overflow: visible;
+  fill: var(--logo-drop, var(--accent, var(--c-cheddar)));
+}
