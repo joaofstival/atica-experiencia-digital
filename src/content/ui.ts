@@ -22,6 +22,13 @@ export const ui = {
     decrease: "Menos um",
     added: "{name} na comanda",
     demoNote: "Pedido de demonstração: nada é cobrado nem entregue.",
+    slip: "via de demonstração · não é documento fiscal",
+    minOrder: "Faltam {price} para o pedido mínimo de entrega.",
+    upsell: "Falta a bebida?",
+    upsellAdd: "Adicionar {name} · {price}",
+    status: "Comanda: {items}. Total {price}.",
+    statusEmpty: "Comanda vazia.",
+    emptySuggestion: "Começa pelo da casa",
   },
   product: {
     add: "Quero esse",
