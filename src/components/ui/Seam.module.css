@@ -1,0 +1,223 @@
+.seam {
+  position: relative;
+  height: 62vh;
+  height: 62svh;
+  background: var(--from);
+}
+
+/*
+ * A próxima seção é transparente: até o ThemeScroller trocar o fundo da página,
+ * a cor de chegada continua por baixo dela (fica sob o conteúdo, que vem depois).
+ */
+.seam::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 24vh;
+  background: var(--to);
+  pointer-events: none;
+}
+
+.seam[data-seam="corte"] {
+  height: 40vh;
+  height: 40svh;
+}
+
+.seam[data-seam="disco"],
+.seam[data-seam="rasgo"] {
+  height: 74vh;
+  height: 74svh;
+}
+
+/* só marca o tema de chegada para o ThemeScroller */
+.half {
+  position: absolute;
+  inset: 50% 0 0;
+  visibility: hidden;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.still {
+  display: none;
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* disco prensado */
+.press {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vmax;
+  height: 100vmax;
+  margin: -50vmax 0 0 -50vmax;
+  transform: scale(1.9);
+}
+
+.press svg {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.flood {
+  position: absolute;
+  inset: 0;
+  background: var(--to);
+}
+
+.spatula {
+  position: absolute;
+  top: calc(50% - 10vmax);
+  left: 50%;
+  width: 42vmax;
+  height: 3.2vmax;
+  margin-left: -21vmax;
+  border-radius: 999px;
+  background: var(--c-fuligem);
+  transform: translateY(-320%);
+}
+
+/* fumaça */
+.puff {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--to) 42%,
+    color-mix(in srgb, var(--to) 62%, transparent) 68%,
+    transparent
+  );
+  transform: translate(-50%, -50%);
+}
+
+.haze {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, var(--to) 38%);
+}
+
+/* papel de embrulho: por baixo fica a cor de chegada */
+.seam[data-seam="rasgo"] .stage {
+  background: var(--to);
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+}
+
+.fiber,
+.paper {
+  position: absolute;
+  inset: 0;
+}
+
+.fiber {
+  background: #fffaf0;
+}
+
+.paper {
+  overflow: hidden;
+  background: #d9c3a0;
+  color: #7a2a0c;
+}
+
+.paper p {
+  position: absolute;
+  inset: -20%;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.2rem, 3vw, 2.4rem);
+  font-variation-settings: "wdth" 140;
+  font-weight: 900;
+  line-height: 1.7;
+  opacity: 0.55;
+  transform: rotate(-12deg);
+}
+
+/* corte */
+.under {
+  position: absolute;
+  inset: 0;
+  background: var(--to);
+}
+
+.over {
+  position: absolute;
+  inset: 0;
+  background: var(--from);
+  clip-path: polygon(0 0, 100% 0, 100% 36%, 0 76%);
+}
+
+.seam[data-seam="corte"] .under {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.blade {
+  position: absolute;
+  top: 56%;
+  left: -10%;
+  width: 120%;
+  height: 4px;
+  background: var(--c-brasa);
+  /* acompanha a diagonal do recorte (40% da altura da costura) */
+  transform-origin: 50% 50%;
+  rotate: atan2(-16svh, 100vw);
+}
+
+/* movimento reduzido: divisor estático */
+@media (prefers-reduced-motion: reduce) {
+  .seam.seam {
+    height: 12vh;
+  }
+  .stage {
+    display: none;
+  }
+  .still {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+}
+
+:global(html[data-motion="reduce"]) .seam.seam {
+  height: 12vh;
+}
+
+:global(html[data-motion="reduce"]) .stage {
+  display: none;
+}
+
+:global(html[data-motion="reduce"]) .still {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* movimento reduzido: o ThemeScroller troca as cores sem transição */
+@media (prefers-reduced-motion: reduce) {
+  .seam.seam::after {
+    display: none;
+  }
+}
+
+:global(html[data-motion="reduce"]) .seam.seam::after {
+  display: none;
+}

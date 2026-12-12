@@ -41,8 +41,8 @@ export function Toaster() {
             layout={!reduce}
             className={styles.toast}
             data-tone={item.tone}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, rotate: -3 }}
-            animate={{ opacity: 1, y: 0, rotate: 0 }}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 36, scaleX: 0.7, rotate: -4 }}
+            animate={{ opacity: 1, y: 0, scaleX: 1, rotate: -1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12, transition: { duration: 0.2 } }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
           >
