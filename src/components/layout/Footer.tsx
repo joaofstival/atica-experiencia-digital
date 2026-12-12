@@ -1,75 +1,111 @@
+"use client";
 /**
- * Footer completo. Dono: S5.
- *
- * Fase 0: versão funcional mínima, com todos os dados vindos de content/brand.ts e
- * content/navigation.ts. S5 implementa: wordmark gigante que se estica quando a página
- * chega ao fim, composição editorial, link para /creditos.
+ * Footer. Dono: S5. Gesto: Estica (o wordmark alarga até o fim da página).
  */
+import clsx from "clsx";
 import Link from "next/link";
+import { useRef } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { brand } from "@/content/brand";
 import { navigation } from "@/content/navigation";
+import { footerContent as t } from "@/content/sections/cta";
+import { gsap } from "@/lib/gsap";
+import { useSectionMotion } from "@/lib/motion";
 import styles from "./Footer.module.css";
 
 export function Footer() {
+  const root = useRef<HTMLElement>(null);
   const { address, contact, hours, social } = brand;
+
+  useSectionMotion(root, ({ reduce }) => {
+    if (reduce) return;
+    const mark = root.current!.querySelector("[data-mark]");
+    gsap.fromTo(
+      mark,
+      { "--wdth": 50 },
+      {
+        "--wdth": 150,
+        ease: "none",
+        scrollTrigger: { trigger: mark, start: "top bottom", end: "max", scrub: 0.4, refreshPriority: -1 },
+      },
+    );
+  });
+
   return (
-    <footer className={styles.footer} data-theme="carvao">
+    <footer ref={root} className={styles.footer} data-theme="carvao">
+      <p className={clsx("t-serif", styles.tagline)}>{brand.tagline}</p>
+
       <div className={styles.grid}>
-        <div>
-          <h2 className={styles.label}>Endereço</h2>
-          <address className={styles.text}>
+        <div className={styles.address}>
+          <h2 className={styles.label}>{t.address}</h2>
+          <address className={styles.big}>
             {address.street}
             <br />
-            {address.district} · {address.city}/{address.state}
+            {address.district}
+            <br />
+            {address.city}/{address.state}
           </address>
         </div>
-        <div>
-          <h2 className={styles.label}>Horários</h2>
-          <ul className={styles.text} role="list">
+        <div className={styles.hours}>
+          <h2 className={styles.label}>{t.hours}</h2>
+          <dl>
             {hours.map((slot) => (
-              <li key={slot.label}>
-                {slot.label} · {slot.open}–{slot.close}
-              </li>
+              <div key={slot.label} className={styles.row}>
+                <dt>{slot.label}</dt>
+                <dd>
+                  {slot.open}–{slot.close}
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
         <div>
-          <h2 className={styles.label}>Contato</h2>
-          <p className={styles.text}>
+          <h2 className={styles.label}>{t.contact}</h2>
+          <p>
             {contact.phone}
             <br />
             {contact.email}
           </p>
-        </div>
-        <div>
-          <h2 className={styles.label}>Redes</h2>
-          <ul className={styles.text} role="list">
+          <p className={styles.small}>{t.contactNote}</p>
+          <h2 className={clsx(styles.label, styles.gap)}>{t.social}</h2>
+          <ul role="list">
             {social.map((item) => (
               <li key={item.id}>
-                <a href={item.url}>{item.label}</a>
+                {item.url === "#" ? (
+                  <>
+                    {item.label} <span className={styles.small}>({t.placeholder})</span>
+                  </>
+                ) : (
+                  <a href={item.url} target="_blank" rel="noreferrer">
+                    {item.label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>
         </div>
         <nav aria-label="Rodapé">
-          <h2 className={styles.label}>Navegar</h2>
-          <ul className={styles.text} role="list">
+          <h2 className={styles.label}>{t.nav}</h2>
+          <ul className={styles.nav} role="list">
             {navigation.map((item) => (
               <li key={item.href}>
                 <Link href={item.href}>{item.label}</Link>
               </li>
             ))}
             <li>
-              <Link href="/creditos">Créditos das imagens</Link>
+              <Link href="/creditos">{t.credits}</Link>
             </li>
           </ul>
         </nav>
       </div>
+
       <p className={styles.demo}>
-        {brand.demo.notice}. {brand.demo.detail}
+        <strong>{brand.demo.notice}.</strong> {brand.demo.detail}
       </p>
-      <Logo className={styles.wordmark} decorative />
+
+      <div className={styles.mark} data-mark>
+        <Logo decorative />
+      </div>
     </footer>
   );
 }

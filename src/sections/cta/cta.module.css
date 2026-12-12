@@ -1,0 +1,191 @@
+.root {
+  display: grid;
+  align-content: center;
+  gap: var(--space-2xl);
+  min-height: 100svh;
+  padding: calc(var(--header-h) + var(--space-l)) var(--gutter) var(--space-2xl);
+}
+
+.main {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-s);
+  text-align: center;
+}
+
+.title {
+  --wdth: 105;
+  font-size: var(--step-7);
+  font-weight: 900;
+}
+
+.subtitle {
+  font-size: var(--step-2);
+}
+
+/* ---------- botão-hambúrguer ---------- */
+
+.burger {
+  position: relative;
+  display: block;
+  width: min(78vw, 25rem);
+  margin-top: var(--space-s);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.burger svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 18px 14px rgba(20, 16, 13, 0.25));
+}
+
+.burger g {
+  transform-box: fill-box;
+}
+
+/* afastamento em repouso e no hover (translate não conflita com o GSAP) */
+.l1,
+.l2,
+.l3,
+.l4 {
+  transition: translate 0.35s var(--ease-smash);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .burger:hover .l1 {
+    translate: 0 -16px;
+  }
+  .burger:hover .l2 {
+    translate: 0 -10px;
+  }
+  .burger:hover .l3 {
+    translate: 0 -6px;
+  }
+  .burger:hover .l4 {
+    translate: 0 -2px;
+  }
+}
+
+.burger:active svg {
+  scale: 1.06 0.9;
+  transform-origin: 50% 100%;
+}
+
+.burger:focus-visible {
+  outline: 3px dashed var(--c-carvao);
+  outline-offset: 16px;
+  border-radius: 40% 40% 24px 24px;
+}
+
+.burgerLabel {
+  position: absolute;
+  top: 73%;
+  left: 50%;
+  width: max-content;
+  max-width: 90%;
+  translate: -50% -50%;
+  padding: 0.55em 1.1em;
+  border-radius: 999px;
+  background: var(--c-papel);
+  color: var(--c-carvao);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* ---------- horário ---------- */
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: var(--space-s);
+}
+
+.lamp {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--c-carvao);
+  border-radius: 50%;
+}
+
+.status[data-open="true"] .lamp {
+  background: #2f7d32;
+  box-shadow: 0 0 0 4px rgba(47, 125, 50, 0.3);
+}
+
+.status[data-open="false"] .lamp {
+  background: var(--c-carvao);
+}
+
+.statusNote {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: var(--step--2);
+}
+
+/* ---------- canais ---------- */
+
+.channels {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  border-top: 2px solid var(--fg);
+}
+
+.list > li {
+  border-bottom: 2px solid var(--fg);
+}
+
+.channel {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  height: 100%;
+  padding: var(--space-s) var(--space-2xs);
+  text-decoration: none;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+a.channel:hover,
+a.channel:focus-visible {
+  background: var(--c-carvao);
+  color: var(--c-cheddar);
+}
+
+.channelName {
+  --wdth: 75;
+  font-size: var(--step-2);
+}
+
+.channelNote {
+  font-size: var(--step--1);
+}
+
+.off {
+  justify-self: start;
+  padding: 0.2rem 0.45rem;
+  border: 1px dashed currentColor;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--2);
+  text-transform: uppercase;
+}
+
+.channelOff .channelName {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}

@@ -1,11 +1,63 @@
+"use client";
 /**
- * Seção "cta" — dono: S5.
- * Fase 0: marcador provisório. Substitua pelo conteúdo real seguindo docs/ARCHITECTURE.md
- * (index.tsx + cta.module.css + animation.ts; textos e mídias em src/content).
+ * CTA final — dono: S5. Gesto: Smash (o botão-hambúrguer se prensa ao pedir).
  */
-import { Placeholder } from "@/components/layout/Placeholder";
+import clsx from "clsx";
+import Link from "next/link";
+import { useRef } from "react";
 import type { SectionProps } from "@/components/layout/SectionShell";
+import { brand } from "@/content/brand";
+import { cta as content } from "@/content/sections/cta";
+import { useCartCount } from "@/lib/cart/store";
+import { useSectionMotion } from "@/lib/motion";
+import { ctaMotion } from "./animation";
+import { BurgerButton } from "./BurgerButton";
+import { OpenStatus } from "./OpenStatus";
+import styles from "./cta.module.css";
 
 export function CtaSection({ meta }: SectionProps) {
-  return <Placeholder meta={meta} owner="S5" scene="Fome acesa? Pede agora." height="100vh" />;
+  const root = useRef<HTMLDivElement>(null);
+  const count = useCartCount();
+  useSectionMotion(root, (conditions) => ctaMotion(root.current!, conditions));
+
+  return (
+    <div ref={root} className={styles.root} data-chapter-root={meta.id}>
+      <div className={styles.main}>
+        <h2 className={clsx("t-display", styles.title)}>{content.title}</h2>
+        <p className={clsx("t-serif", styles.subtitle)}>{content.subtitle}</p>
+        <BurgerButton
+          href={count > 0 ? content.checkoutHref : content.href}
+          label={count > 0 ? content.buttonLabelWithCart : content.buttonLabel}
+        />
+        <OpenStatus />
+      </div>
+
+      <div className={styles.channels}>
+        <h3 className="t-mono">{content.channelsTitle}</h3>
+        <ul role="list" className={styles.list}>
+          {brand.orderLinks.map((link) => {
+            const off = link.demo || link.url === "#";
+            const body = (
+              <>
+                <span className={clsx("t-display", styles.channelName)}>{link.label}</span>
+                <span className={styles.channelNote}>{content.channelNotes[link.kind]}</span>
+                {off ? <span className={styles.off}>{content.demoChannel}</span> : null}
+              </>
+            );
+            return (
+              <li key={link.id}>
+                {off ? (
+                  <div className={clsx(styles.channel, styles.channelOff)}>{body}</div>
+                ) : (
+                  <Link href={link.url} className={styles.channel}>
+                    {body}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
 }
