@@ -1,0 +1,29 @@
+.region {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: var(--z-toast);
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: min(92vw, 420px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  padding: 0.85rem 1.2rem 0.8rem;
+  background: var(--c-papel);
+  color: var(--c-carvao);
+  border: 1.5px dashed var(--c-carvao);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.toast[data-tone="info"] {
+  background: var(--c-carvao);
+  color: var(--c-papel);
+  border-color: var(--c-papel);
+}

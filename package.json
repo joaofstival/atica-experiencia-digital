@@ -1,0 +1,37 @@
+{
+  "name": "atica-experience",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "media:optimize": "node scripts/optimize-media.mjs",
+    "media:cutout": "swift scripts/cutout.swift",
+    "media:frames": "bash scripts/frames.sh",
+    "media:video": "bash scripts/video.sh"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "clsx": "^2.1.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "motion": "^15.0.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "sharp": "^0.35.6",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@12.18.0"
+}

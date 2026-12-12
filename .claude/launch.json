@@ -1,0 +1,65 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "atica",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev",
+        "--port",
+        "3000"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "atica-s1",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev",
+        "--port",
+        "3101"
+      ],
+      "port": 3101
+    },
+    {
+      "name": "atica-s2",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev",
+        "--port",
+        "3102"
+      ],
+      "port": 3102
+    },
+    {
+      "name": "atica-s3",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev",
+        "--port",
+        "3103"
+      ],
+      "port": 3103
+    },
+    {
+      "name": "atica-s4",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev",
+        "--port",
+        "3104"
+      ],
+      "port": 3104
+    },
+    {
+      "name": "atica-s5",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev",
+        "--port",
+        "3105"
+      ],
+      "port": 3105
+    }
+  ]
+}

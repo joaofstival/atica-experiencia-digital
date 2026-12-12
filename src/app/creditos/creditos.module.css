@@ -1,0 +1,36 @@
+.page {
+  min-height: 100svh;
+  padding: calc(var(--header-h) + var(--space-xl)) var(--gutter) var(--space-3xl);
+  background: var(--bg);
+}
+
+.page h1 {
+  font-size: var(--step-6);
+}
+
+.intro {
+  max-width: 60ch;
+  margin-top: var(--space-s);
+}
+
+.table {
+  width: 100%;
+  margin-top: var(--space-xl);
+  border-collapse: collapse;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+}
+
+.table th,
+.table td {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--muted);
+  font-weight: 400;
+  text-transform: uppercase;
+}

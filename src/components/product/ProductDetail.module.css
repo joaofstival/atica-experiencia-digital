@@ -1,0 +1,69 @@
+.detail {
+  display: grid;
+  min-height: 100svh;
+  background: var(--bg);
+}
+
+@media (min-width: 1024px) {
+  .detail {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.photo {
+  position: relative;
+  min-height: 60svh;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.info {
+  display: grid;
+  align-content: center;
+  gap: var(--space-s);
+  padding: calc(var(--header-h) + var(--space-l)) var(--gutter) var(--space-2xl);
+}
+
+.name {
+  font-size: var(--step-6);
+}
+
+.description {
+  max-width: 48ch;
+}
+
+.ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+}
+
+.buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: var(--space-m);
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.qty button {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+}

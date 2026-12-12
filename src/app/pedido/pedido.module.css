@@ -1,0 +1,44 @@
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-m);
+  min-height: 100svh;
+  padding: calc(var(--header-h) + var(--space-xl)) var(--gutter) var(--space-3xl);
+  background: var(--bg);
+}
+
+.page h1 {
+  font-size: var(--step-5);
+}
+
+.warning {
+  max-width: 60ch;
+  padding: 0.75rem 1rem;
+  border: 1.5px dashed currentColor;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+}
+
+.lines {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.total {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.confirm {
+  justify-self: start;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-carvao);
+  color: var(--c-cheddar);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}

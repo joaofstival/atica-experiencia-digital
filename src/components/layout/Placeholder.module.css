@@ -1,0 +1,30 @@
+.placeholder {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  padding: calc(var(--header-h) + 2rem) var(--gutter) 3rem;
+  border-top: 1px dashed var(--line);
+}
+
+.chapter,
+.owner {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.owner {
+  color: var(--muted);
+}
+
+.scene {
+  max-width: 34ch;
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--step-4);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}

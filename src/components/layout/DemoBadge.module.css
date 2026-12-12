@@ -1,0 +1,29 @@
+.badge {
+  position: fixed;
+  left: max(0.75rem, env(safe-area-inset-left));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: var(--z-rail);
+  max-width: min(300px, calc(100vw - 1.5rem));
+  background: var(--c-picles);
+  color: var(--c-carvao);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.badge summary {
+  padding: 0.45rem 0.7rem 0.4rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.badge summary::-webkit-details-marker {
+  display: none;
+}
+
+.badge p {
+  padding: 0 0.7rem 0.6rem;
+  text-transform: none;
+}

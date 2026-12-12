@@ -1,0 +1,154 @@
+/* Comanda — versão funcional da Fase 0. S4 redesenha como papel de comanda picotado. */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgb(20 16 13 / 0.62);
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(100vw, 440px);
+  height: 100dvh;
+  padding: 1.25rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1.5px dashed currentColor;
+}
+
+.title {
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--step-3);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.close,
+.remove,
+.qty button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.empty {
+  display: grid;
+  gap: 1rem;
+  padding-block: 2rem;
+}
+
+.lines {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px dashed var(--line);
+}
+
+.lineName {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.lineDetails {
+  color: var(--muted);
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.qty button {
+  min-width: 32px;
+  min-height: 32px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.linePrice {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.remove {
+  justify-self: start;
+  color: var(--muted);
+}
+
+.foot {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1.5px dashed currentColor;
+}
+
+.totals {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.totals div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.totals dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.checkout {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  margin-top: 1rem;
+  background: var(--c-carvao);
+  color: var(--c-cheddar);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.demo {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}

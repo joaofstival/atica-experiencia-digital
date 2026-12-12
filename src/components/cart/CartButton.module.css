@@ -1,0 +1,50 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  min-height: 44px;
+  padding: 0.55em 0.55em 0.5em 1em;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.4em;
+  height: 2.4em;
+  padding-inline: 0.4em;
+  border-radius: 999px;
+  background: var(--c-cheddar);
+  color: var(--c-carvao);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  animation: bump 0.45s var(--ease-out);
+}
+
+@keyframes bump {
+  0% {
+    transform: scale(1.35, 0.7);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count {
+    animation: none;
+  }
+}
+
+:global(html[data-motion="reduce"]) .count {
+  animation: none;
+}

@@ -1,0 +1,41 @@
+.footer {
+  position: relative;
+  padding: 5rem var(--gutter) 1.5rem;
+  overflow: clip;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2rem;
+}
+
+.label {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.text {
+  padding: 0;
+  font-style: normal;
+  list-style: none;
+}
+
+.demo {
+  max-width: 60ch;
+  margin-top: 3rem;
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step--1);
+}
+
+.wordmark {
+  display: block;
+  margin-top: 2rem;
+  font-size: clamp(4rem, 19vw, 22rem);
+  line-height: 0.8;
+}
