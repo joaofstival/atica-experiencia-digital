@@ -231,16 +231,19 @@
 }
 
 @media (max-width: 767.98px) {
+  /* em telas largas ou baixas a altura limita o lanche e o título, para um não engolir o outro */
   .stage {
-    --w: 156vw;
+    --w: min(156vw, 98svh);
     --bottom: 19svh;
+    --fs: min(33vw, 19svh);
   }
+  /* o título se apoia no topo do pão (a 0,591 × largura da foto acima da base dela) */
   .title {
-    top: 26svh;
+    top: calc(100% - var(--bottom) - var(--w) * 0.591 - var(--fs) * 0.62);
   }
   .wordmark {
     --wdth: 72;
-    font-size: 33vw;
+    font-size: var(--fs);
   }
   .copy {
     flex-direction: column;
@@ -268,9 +271,9 @@
     width: 27vw;
   }
   .slot[data-slot="1"] {
-    top: 17%;
-    right: 3%;
-    width: 17vw;
+    top: 11%;
+    right: 2%;
+    width: 16vw;
   }
   .slot[data-slot="2"] {
     top: 62%;
@@ -279,14 +282,14 @@
     width: 34vw;
   }
   .slot[data-slot="3"] {
-    top: 19%;
+    top: 11%;
     right: auto;
-    left: -6%;
-    width: 24vw;
+    left: -8%;
+    width: 23vw;
   }
   .slot[data-slot="4"] {
-    top: 10%;
-    left: 42%;
+    top: 40%;
+    left: 2%;
     width: 10vw;
   }
 }

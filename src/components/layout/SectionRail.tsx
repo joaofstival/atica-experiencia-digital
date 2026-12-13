@@ -4,6 +4,8 @@
  *
  * Lê `sections` (só as com inRail), marca o capítulo que cruza o meio da tela e rola até
  * ele. No mobile vira uma barra de progresso fina no topo. Renderizado só na home.
+ * No desktop é uma cápsula que cabe no gutter; o rótulo só aparece no hover, no foco e por
+ * um instante quando o capítulo muda.
  * Em cenas de tela cheia (elemento com data-rail="collapse" no meio da tela) ele se
  * recolhe, e volta se receber foco pelo teclado.
  */
@@ -17,13 +19,19 @@ import styles from "./SectionRail.module.css";
 
 const chapters = sections.filter((s) => s.inRail);
 
+/** quanto tempo o rótulo fica aberto quando o capítulo muda */
+const FLASH_MS = 1200;
+
 export function SectionRail() {
   const [active, setActive] = useState<string>(chapters[0]?.id ?? "");
   const [collapsed, setCollapsed] = useState(false);
+  const [flash, setFlash] = useState("");
   const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let frame = 0;
+    let timer = 0;
+    let last = "";
     const check = () => {
       frame = 0;
       const middle = window.innerHeight * 0.5;
@@ -32,7 +40,16 @@ export function SectionRail() {
         const el = document.getElementById(chapter.id);
         if (el && el.getBoundingClientRect().top <= middle) current = chapter.id;
       }
-      if (current) setActive(current);
+      if (current && current !== last) {
+        // na carga da página não há troca para anunciar
+        if (last) {
+          setFlash(current);
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => setFlash(""), FLASH_MS);
+        }
+        last = current;
+        setActive(current);
+      }
       setCollapsed(
         Array.from(document.querySelectorAll('[data-rail="collapse"]')).some((el) => {
           const box = el.getBoundingClientRect();
@@ -52,6 +69,7 @@ export function SectionRail() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       if (frame) cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
     };
   }, []);
 
@@ -76,10 +94,12 @@ export function SectionRail() {
                 href={`#${chapter.id}`}
                 className={styles.item}
                 aria-current={active === chapter.id ? "location" : undefined}
+                data-flash={flash === chapter.id || undefined}
                 onClick={(e) => go(e, chapter.id, index)}
               >
-                <span className={styles.label}>{chapter.label}</span>
-                <span className={styles.number}>{chapter.chapter}</span>
+                <span className={styles.label}>
+                  <span className={styles.number}>{chapter.chapter}</span> {chapter.label}
+                </span>
                 <Drop className={styles.drop} />
               </a>
             </li>
