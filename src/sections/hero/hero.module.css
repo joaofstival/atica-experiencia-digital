@@ -2,12 +2,29 @@
   position: relative;
 }
 
+/*
+ * O percurso da câmera já vem reservado do servidor: o palco fica grudado (sticky) enquanto a
+ * seção passa, então nada muda de lugar quando o JS entra (sem pin-spacer, sem CLS).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not([data-motion="reduce"])) .root {
+    height: calc(max(100svh, 560px) + 50svh);
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  :global(html:not([data-motion="reduce"])) .root {
+    height: calc(max(100svh, 560px) + 150svh);
+  }
+}
+
 .stage {
   /* caixa da foto (2400×1708), igual para a base e o recorte */
   --w: min(100vw, 134svh);
   --bottom: -4svh;
   --delay: 0s;
-  position: relative;
+  position: sticky;
+  top: 0;
   height: 100svh;
   min-height: 560px;
   overflow: hidden;
@@ -221,11 +238,9 @@
 
 @keyframes press {
   from {
-    font-variation-settings: "wdth" 50;
-    transform: scaleY(1.45);
+    transform: scale(0.42, 1.45);
   }
   to {
-    font-variation-settings: "wdth" var(--wdth);
     transform: none;
   }
 }

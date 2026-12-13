@@ -30,10 +30,9 @@ export function heroMotion(
     scrollTrigger: {
       trigger: root,
       start: "top top",
-      end: isDesktop ? "+=150%" : "+=50%",
-      pin: stage,
+      // o percurso é a altura que o CSS reservou além do palco (que é sticky)
+      end: () => `+=${root.offsetHeight - stage.offsetHeight}`,
       scrub: 0.5,
-      anticipatePin: 1,
       invalidateOnRefresh: true,
     },
   });
